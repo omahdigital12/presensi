@@ -536,41 +536,191 @@
       margin-top: 0;
     }
 
-    #qrcode{
-      display:flex;
-      justify-content:center;
+    /* HALAMAN PROFIL & SUB-HALAMAN */
+    .profil-avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 10px auto 12px;
+    }
+    .profil-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #90caf9;
+      background: #e3f2fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: #0d6efd;
+      overflow: hidden;
+    }
+    .profil-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profil-cam-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0d6efd;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+    .profil-cam-btn .material-icons { font-size: 16px; }
+
+    .profil-name {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+    }
+    .profil-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 18px;
     }
 
-    #qrKode h3{
-      font-size:18px;
-      margin-bottom:24px;
+    .profil-group {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 14px;
     }
-    
-    #btnDownloadQR{
-      position:fixed;
+    .profil-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .profil-item:last-child { border-bottom: none; }
+    .profil-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e8f0fe;
+      color: #0d6efd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .profil-icon-circle .material-icons { font-size: 20px; }
+    .profil-item-text { flex: 1; }
+    .profil-item-title { font-size: 15px; font-weight: 600; color: #111; }
+    .profil-item-desc { font-size: 12px; color: #777; margin-top: 2px; }
+    .profil-item-arrow { color: #aaa; font-size: 20px; }
 
-      width:50px !important;
-      height:50px !important;
-      border-radius:50% !important;
-
-      bottom:100px !important;
-      right:40px !important;
-
-      background:#1976d2;
-      color:#fff;
-      border:none;
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-
-      box-shadow:0 3px 6px rgba(0,0,0,0.2);
-      cursor:pointer;
+    .btn-keluar-card {
+      background: #ffebee;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #e53935;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-keluar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ef5350;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #btnDownloadQR .material-icons{
-      font-size:26px;   /* atur sesuai selera */
+    /* SUB-HEADER DENGAN TOMBOL KEMBALI */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-top: 4px;
     }
+    .sub-header .material-icons {
+      font-size: 24px;
+      color: #111;
+      cursor: pointer;
+    }
+    .sub-header-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    /* INPUT KATA SANDI */
+    .pwd-box {
+      background: #eef2f6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pwd-box .material-icons { color: #0d6efd; font-size: 20px; }
+    .pwd-input-wrap { flex: 1; }
+    .pwd-input-wrap label { display: block; font-size: 12px; color: #555; margin-bottom: 2px; }
+    .pwd-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font-size: 15px;
+      outline: none;
+    }
+
+    /* TOGGLE SWITCH */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cfd8dc;
+      transition: .25s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #0d6efd; }
+    input:checked + .slider:before { transform: translateX(20px); }
 
     /* LOGOUT ICON */
     .logout-btn{
@@ -936,29 +1086,211 @@
 
   </div>
 
-  <!-- PROFIL → QR KODE -->
-  <div id="qrKode" class="hidden" style="text-align:center;padding:20px;">
-    <h3>QR Code Presensi</h3>
-    <div id="qrcode"></div>
-    <button id="btnDownloadQR" 
-            style="
-              position:fixed;
-              bottom:150px;
-              right:20px;
-              border-radius:50%;
-              background:#1976d2;
-              color:#fff;
-              font-size:28px;
-              border:none;
-              box-shadow:0 3px 6px rgba(0,0,0,0.2);
-              display:flex;
-              align-items:center;
-              justify-content:center;
-              cursor:pointer;
-            ">
-      <span class="material-icons">arrow_downward</span>
-    </button>
+  <!-- HALAMAN PROFIL -->
+  <div id="profilPage" class="hidden" style="padding: 65px 15px 95px;">
+    <!-- MENU UTAMA PROFIL -->
+    <div id="profilMain">
+      <div class="profil-avatar-wrap">
+        <div class="profil-avatar" id="profilAvatar">
+          <span class="material-icons" style="font-size:52px;">person</span>
+        </div>
+        <div class="profil-cam-btn" onclick="document.getElementById('inputFotoProfil').click()">
+          <span class="material-icons">photo_camera</span>
+        </div>
+        <input type="file" id="inputFotoProfil" accept="image/*" class="hidden" onchange="gantiFotoProfil(this)">
+      </div>
+      <div class="profil-name" id="profilNama">-</div>
+      <div class="profil-sub" id="profilSub">-</div>
 
+      <div class="profil-group">
+        <div class="profil-item" onclick="bukaSubProfil('subAkun')">
+          <div class="profil-icon-circle"><span class="material-icons">person_outline</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Akun</div>
+            <div class="profil-item-desc">Informasi akun</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+
+        <div class="profil-item" onclick="bukaSubProfil('subSandi')">
+          <div class="profil-icon-circle"><span class="material-icons">vpn_key</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Ubah Kata Sandi</div>
+            <div class="profil-item-desc">Ubah kata sandi akun anda</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+
+        <div class="profil-item" onclick="bukaSubProfil('subPengingat')">
+          <div class="profil-icon-circle"><span class="material-icons">notifications_none</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Pengingat</div>
+            <div class="profil-item-desc">Kelola pengingat untuk presensi</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+
+        <div class="profil-item" onclick="bukaSubProfil('subPengaturan')">
+          <div class="profil-icon-circle"><span class="material-icons">settings</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Pengaturan</div>
+            <div class="profil-item-desc">Kelola pengaturan aplikasi</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+      </div>
+
+      <div class="btn-keluar-card" onclick="logout()">
+        <div class="btn-keluar-icon"><span class="material-icons">logout</span></div>
+        <div>Keluar</div>
+      </div>
+    </div>
+
+    <!-- SUB-HALAMAN: AKUN -->
+    <div id="subAkun" class="hidden">
+      <div class="sub-header">
+        <span class="material-icons" onclick="bukaSubProfil('profilMain')">arrow_back</span>
+        <div class="sub-header-title">Akun</div>
+      </div>
+      <div class="profil-group">
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">badge</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Nama Lengkap</div>
+            <div class="profil-item-desc" id="akunNama">-</div>
+          </div>
+        </div>
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">alternate_email</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Email</div>
+            <div class="profil-item-desc" id="akunEmail">Belum diatur</div>
+          </div>
+        </div>
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">credit_card</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">ID Guru / NIK</div>
+            <div class="profil-item-desc" id="akunId">-</div>
+          </div>
+        </div>
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">business</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">OPD</div>
+            <div class="profil-item-desc">SMP NEGERI 12</div>
+          </div>
+        </div>
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">location_on</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Lokasi Presensi</div>
+            <div class="profil-item-desc">SMP NEGERI 12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-HALAMAN: UBAH KATA SANDI -->
+    <div id="subSandi" class="hidden">
+      <div class="sub-header">
+        <span class="material-icons" onclick="bukaSubProfil('profilMain')">arrow_back</span>
+        <div class="sub-header-title">Ubah Kata Sandi</div>
+      </div>
+      <div class="pwd-box">
+        <span class="material-icons">vpn_key</span>
+        <div class="pwd-input-wrap">
+          <label>Kata Sandi Lama</label>
+          <input type="password" id="pwdLama" placeholder="••••••••">
+        </div>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdLama')">visibility_off</span>
+      </div>
+      <div class="pwd-box">
+        <span class="material-icons">vpn_key</span>
+        <div class="pwd-input-wrap">
+          <label>Kata Sandi Baru</label>
+          <input type="password" id="pwdBaru" placeholder="••••••••">
+        </div>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdBaru')">visibility_off</span>
+      </div>
+      <div class="pwd-box">
+        <span class="material-icons">vpn_key</span>
+        <div class="pwd-input-wrap">
+          <label>Konfirmasi Kata Sandi Baru</label>
+          <input type="password" id="pwdKonfirmasi" placeholder="••••••••">
+        </div>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdKonfirmasi')">visibility_off</span>
+      </div>
+      <button onclick="simpanKataSandi()" style="background:#0d6efd; height:46px; border-radius:12px; font-weight:bold; font-size:15px;">
+        Simpan Perubahan
+      </button>
+    </div>
+
+    <!-- SUB-HALAMAN: PENGINGAT -->
+    <div id="subPengingat" class="hidden">
+      <div class="sub-header">
+        <span class="material-icons" onclick="bukaSubProfil('profilMain')">arrow_back</span>
+        <div class="sub-header-title">Pengingat</div>
+      </div>
+      <div class="profil-group">
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">notifications_none</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Pengingat</div>
+            <div class="profil-item-desc">Aktifkan atau nonaktifkan pengingat</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggleAllPengingat" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="profil-group" id="listHariPengingat"></div>
+    </div>
+
+    <!-- SUB-HALAMAN: PENGATURAN -->
+    <div id="subPengaturan" class="hidden">
+      <div class="sub-header">
+        <span class="material-icons" onclick="bukaSubProfil('profilMain')">arrow_back</span>
+        <div class="sub-header-title">Pengaturan</div>
+      </div>
+      <div class="profil-group">
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">desktop_windows</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Tampilan</div>
+            <div class="profil-item-desc">Mengikuti Sistem</div>
+          </div>
+        </div>
+        <div class="profil-item" onclick="alert('Browser: ' + navigator.userAgent)">
+          <div class="profil-icon-circle"><span class="material-icons">smartphone</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Informasi Perangkat</div>
+            <div class="profil-item-desc">Lihat informasi perangkat Anda</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+        <div class="profil-item" onclick="loadScanPresensi()">
+          <div class="profil-icon-circle"><span class="material-icons">sentiment_satisfied_alt</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Data Wajah</div>
+            <div class="profil-item-desc">Lihat data wajah Anda</div>
+          </div>
+          <span class="material-icons profil-item-arrow">chevron_right</span>
+        </div>
+        <div class="profil-item">
+          <div class="profil-icon-circle"><span class="material-icons">info_outline</span></div>
+          <div class="profil-item-text">
+            <div class="profil-item-title">Layar Informasi</div>
+            <div class="profil-item-desc">Aktifkan layar informasi verifikasi keaktifan wajah</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="nav">
@@ -985,9 +1317,9 @@
       <span>Laporan</span>
     </div>
 
-    <div id="menuQR" onclick="loadQR()">
-      <span class="material-icons">qr_code</span>
-      <span>QR Code</span>
+    <div id="menuProfil" onclick="loadProfil()">
+      <span class="material-icons">person_outline</span>
+      <span>Profil</span>
     </div>
   </div>
 
@@ -1153,7 +1485,7 @@ function loadBeranda(){
   document.getElementById('berandaWrapper').classList.remove('hidden');
   document.getElementById('moderasi').classList.add('hidden');
   document.getElementById('presensi').classList.add('hidden');
-  document.getElementById('qrKode').classList.add('hidden');
+  document.getElementById('profilPage').classList.add('hidden');
 
   // Panggil update lokasi GPS & jarak ke sekolah setiap kali Beranda dibuka
   updateLokasiBeranda();
@@ -1232,7 +1564,7 @@ function loadModerasi(){
   document.getElementById('berandaWrapper').classList.add('hidden');
   document.getElementById('moderasi').classList.remove('hidden');
   document.getElementById('presensi').classList.add('hidden');
-  document.getElementById('qrKode').classList.add('hidden');
+  document.getElementById('profilPage').classList.add('hidden');
 
   // 🔥 DEFAULT BULAN BERJALAN
   if(!selectedModerasi){
@@ -1441,7 +1773,7 @@ function loadPresensi(){
   document.getElementById('berandaWrapper').classList.add('hidden');
   document.getElementById('moderasi').classList.add('hidden');
   document.getElementById('presensi').classList.remove('hidden');
-  document.getElementById('qrKode').classList.add('hidden');
+  document.getElementById('profilPage').classList.add('hidden');
 
   if(!selectedPresensi){
     const now = new Date();
@@ -1633,66 +1965,110 @@ function renderPresensi(data){
   document.getElementById('listPresensi').innerHTML = html;
 }
 
-function loadQR(){
+function loadProfil(){
   matikanKamera();
   document.getElementById('scanPresensi').classList.add('hidden');
-  setActiveMenu('menuQR');
-
-  // Sembunyikan menu lain
   document.getElementById('berandaWrapper').classList.add('hidden');
   document.getElementById('moderasi').classList.add('hidden');
   document.getElementById('presensi').classList.add('hidden');
-  document.getElementById('qrKode').classList.remove('hidden');
+  document.getElementById('profilPage').classList.remove('hidden');
+  setActiveMenu('menuProfil');
 
-  // Hapus QR lama jika ada
-  document.getElementById('qrcode').innerHTML = '';
+  // Isi data profil
+  document.getElementById('profilNama').innerText = user.nama || '-';
+  document.getElementById('profilSub').innerText = user.email || user.nisn || '-';
+  document.getElementById('akunNama').innerText = user.nama || '-';
+  document.getElementById('akunId').innerText = user.nisn || '-';
+  document.getElementById('akunEmail').innerText = user.email || 'Belum diatur';
 
-  // Buat QR Code baru
-  const qrcode = new QRCode(document.getElementById('qrcode'), {
-    text: user.nisn,
-    width: 220,
-    height: 220,
-    colorDark : "#000000",
-    colorLight : "#ffffff",
-    correctLevel : QRCode.CorrectLevel.H
+  // Tampilkan foto profil jika pernah diunggah
+  const savedFoto = localStorage.getItem('fotoProfil_' + user.nisn);
+  if(savedFoto){
+    document.getElementById('profilAvatar').innerHTML = `<img src="${savedFoto}" alt="Foto">`;
+  }
+
+  renderJadwalPengingat();
+  bukaSubProfil('profilMain');
+}
+
+function bukaSubProfil(id){
+  ['profilMain','subAkun','subSandi','subPengingat','subPengaturan'].forEach(el => {
+    document.getElementById(el).classList.add('hidden');
   });
+  document.getElementById(id).classList.remove('hidden');
+}
 
-  // Tombol download
-  document.getElementById('btnDownloadQR').onclick = function(){
-
-    // 🔥 container sementara (tidak tampil)
-    const tempDiv = document.createElement('div');
-    tempDiv.style.position = 'fixed';
-    tempDiv.style.left = '-9999px';
-    document.body.appendChild(tempDiv);
-  
-    // 🔥 QR khusus untuk download (besar)
-    const qr = new QRCode(tempDiv, {
-      text: user.nisn,
-      width: 1000,
-      height: 1000,
-      colorDark : "#000000",
-      colorLight : "#ffffff",
-      correctLevel : QRCode.CorrectLevel.H
-    });
-  
-    setTimeout(() => {
-      const canvas = tempDiv.querySelector('canvas');
-  
-      if(canvas){
-        const link = document.createElement('a');
-        link.href = canvas.toDataURL('image/png');
-        link.download = `QR_NISN_${user.nisn}.png`;
-        link.click();
-      }else{
-        alert('Gagal generate QR');
-      }
-  
-      // 🔥 hapus setelah selesai
-      document.body.removeChild(tempDiv);
-  
-    }, 300);
+function gantiFotoProfil(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const dataUrl = e.target.result;
+    localStorage.setItem('fotoProfil_' + user.nisn, dataUrl);
+    document.getElementById('profilAvatar').innerHTML = `<img src="${dataUrl}" alt="Foto">`;
   };
+  reader.readAsDataURL(file);
+}
+
+function togglePwd(id){
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function simpanKataSandi(){
+  const lama = document.getElementById('pwdLama').value.trim();
+  const baru = document.getElementById('pwdBaru').value.trim();
+  const konf = document.getElementById('pwdKonfirmasi').value.trim();
+
+  if(!baru || !konf){
+    alert('Kata sandi baru wajib diisi');
+    return;
+  }
+  if(baru !== konf){
+    alert('Konfirmasi kata sandi tidak cocok');
+    return;
+  }
+
+  // Simpan password baru ke Firebase
+  db.ref(`guru_non_asn/${user.nisn}/password`).set(baru)
+    .then(() => {
+      alert('✅ Kata sandi berhasil diperbarui');
+      document.getElementById('pwdLama').value = '';
+      document.getElementById('pwdBaru').value = '';
+      document.getElementById('pwdKonfirmasi').value = '';
+      bukaSubProfil('profilMain');
+    })
+    .catch(err => alert('Gagal menyimpan: ' + err.message));
+}
+
+function renderJadwalPengingat(){
+  const jadwal = [
+    { hari: 'Senin',  masuk: '07:00', pulang: '14:00', aktif: true },
+    { hari: 'Selasa', masuk: '07:00', pulang: '14:00', aktif: true },
+    { hari: 'Rabu',   masuk: '07:00', pulang: '14:00', aktif: true },
+    { hari: 'Kamis',  masuk: '07:00', pulang: '14:00', aktif: true },
+    { hari: 'Jumat',  masuk: '07:00', pulang: '10:30', aktif: true },
+    { hari: 'Sabtu',  masuk: '07:00', pulang: '13:00', aktif: true },
+    { hari: 'Minggu', masuk: '-',     pulang: '-',     aktif: false }
+  ];
+
+  let html = '';
+  jadwal.forEach(j => {
+    html += `
+      <div class="profil-item">
+        <div class="profil-icon-circle"><span class="material-icons">${j.aktif ? 'notifications_none' : 'notifications_off'}</span></div>
+        <div class="profil-item-text">
+          <div class="profil-item-title">${j.hari}</div>
+          <div class="profil-item-desc">Masuk ${j.masuk} &nbsp;&nbsp; Pulang ${j.pulang}</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" ${j.aktif ? 'checked' : ''}>
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+  });
+  document.getElementById('listHariPengingat').innerHTML = html;
 }
 
 let streamKamera = null;
@@ -1702,7 +2078,7 @@ function loadScanPresensi(){
   document.getElementById('berandaWrapper').classList.add('hidden');
   document.getElementById('moderasi').classList.add('hidden');
   document.getElementById('presensi').classList.add('hidden');
-  document.getElementById('qrKode').classList.add('hidden');
+  document.getElementById('profilPage').classList.add('hidden');
   document.getElementById('scanPresensi').classList.remove('hidden');
 
   mulaiKamera();
@@ -1890,7 +2266,7 @@ function loadLastPage(){
     case 'menuPresensi':
       loadPresensi();
       break;
-    case 'menuQR':
+    case 'menuProfil':
       loadQR();
       break;
     default:
