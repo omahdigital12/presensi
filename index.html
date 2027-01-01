@@ -900,14 +900,14 @@
 <!-- APP -->
 <div class="app hidden" id="app">
   <div class="header">
-    <span class="material-icons user-icon">person</span>
+    <div id="headerAvatar" style="width:40px; height:40px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <span class="material-icons user-icon">person</span>
+    </div>
 
     <div class="user-text">
       <div class="nama" id="nama"></div>
       <div class="nisn" id="nisnView"></div>
     </div>
-    <!-- LOGOUT ICON -->
-    <span class="material-icons logout-btn" onclick="logout()">logout</span>
   </div>
 
   <div class="content">
@@ -1378,6 +1378,14 @@ function login(){
         nisn: idGuru,     // Disimpan sebagai user.nisn agar cocok dengan fungsi lain (QR, Beranda, dll.)
         nama: res.nama
       };
+
+      user = {
+        nisn: idGuru,
+        nama: res.nama,
+        fotoProfil: res.fotoProfil || ''
+      };
+      updateHeaderAvatar(user.fotoProfil);
+
       localStorage.setItem('user', JSON.stringify(user));
 
       document.getElementById('login').classList.add('hidden');
@@ -1981,11 +1989,20 @@ function loadProfil(){
   document.getElementById('akunId').innerText = user.nisn || '-';
   document.getElementById('akunEmail').innerText = user.email || 'Belum diatur';
 
-  // Tampilkan foto profil jika pernah diunggah
-  const savedFoto = localStorage.getItem('fotoProfil_' + user.nisn);
-  if(savedFoto){
-    document.getElementById('profilAvatar').innerHTML = `<img src="${savedFoto}" alt="Foto">`;
+  // Ambil foto profil dari Firebase (fallback ke user.fotoProfil agar tampil instan)
+  if(user.fotoProfil){
+    document.getElementById('profilAvatar').innerHTML = `<img src="${user.fotoProfil}" alt="Foto">`;
   }
+  db.ref(`guru_non_asn/${user.nisn}/fotoProfil`).once('value')
+    .then(snap => {
+      if(snap.exists()){
+        const foto = snap.val();
+        document.getElementById('profilAvatar').innerHTML = `<img src="${foto}" alt="Foto">`;
+        user.fotoProfil = foto;
+        localStorage.setItem('user', JSON.stringify(user));
+        updateHeaderAvatar(foto);
+      }
+    });
 
   renderJadwalPengingat();
   bukaSubProfil('profilMain');
@@ -2001,13 +2018,48 @@ function bukaSubProfil(id){
 function gantiFotoProfil(input){
   const file = input.files[0];
   if(!file) return;
+
   const reader = new FileReader();
   reader.onload = function(e){
-    const dataUrl = e.target.result;
-    localStorage.setItem('fotoProfil_' + user.nisn, dataUrl);
-    document.getElementById('profilAvatar').innerHTML = `<img src="${dataUrl}" alt="Foto">`;
+    const img = new Image();
+    img.onload = function(){
+      // Perkecil ukuran foto agar ringan di Firebase
+      const canvas = document.createElement('canvas');
+      const maxSize = 200;
+      let w = img.width;
+      let h = img.height;
+      if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
+      else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+
+      // Simpan ke Firebase
+      db.ref(`guru_non_asn/${user.nisn}/fotoProfil`).set(dataUrl)
+        .then(() => {
+          user.fotoProfil = dataUrl;
+          localStorage.setItem('user', JSON.stringify(user));
+          document.getElementById('profilAvatar').innerHTML = `<img src="${dataUrl}" alt="Foto">`;
+          updateHeaderAvatar(dataUrl);
+        })
+        .catch(err => alert('Gagal menyimpan foto: ' + err.message));
+    };
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
+}
+
+function updateHeaderAvatar(fotoUrl){
+  const el = document.getElementById('headerAvatar');
+  if(!el) return;
+
+  if(fotoUrl){
+    el.innerHTML = `<img src="${fotoUrl}" alt="Profil" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+  } else {
+    el.innerHTML = `<span class="material-icons user-icon">person</span>`;
+  }
 }
 
 function togglePwd(id){
@@ -2298,6 +2350,7 @@ function logout(){
   cacheBeranda = null;
   cacheModerasi = {};
   cachePresensi = {};
+  updateHeaderAvatar('');
 
   // tampilkan login, sembunyikan app
   document.getElementById('app').classList.add('hidden');
@@ -2345,6 +2398,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     document.getElementById('nama').innerText = user.nama;
     document.getElementById('nisnView').innerText = user.nisn;
+    updateHeaderAvatar(user.fotoProfil);
 
     loadLastPage();
   }
