@@ -87,37 +87,192 @@
       color:#555;
     }
 
-    /* HEADER PRESENSI */
+    /* KARTU BIRU BERANDA */
     .presensi-header{
-      background:#1976d2;
+      background:#0d6efd;
       color:#fff;
       text-align:center;
-      padding:16px 12px;
-      border-radius:10px;
-      margin-bottom:8px;
+      padding:20px 14px 16px;
+      border-radius:16px;
+      margin-bottom:14px;
+      box-shadow:0 4px 12px rgba(13, 110, 253, 0.2);
     }
 
-    .presensi-title{
-      font-size:18px;
+    #tglNow{
+      font-size:15px;
+      opacity:0.95;
+      margin-bottom:4px;
+    }
+
+    #jamNow{
+      font-size:28px;
       font-weight:bold;
       letter-spacing:1px;
+      margin-bottom:16px;
     }
 
-    .presensi-school{
-      font-size:14px;
-      margin-bottom:5px;
+    /* KOTAK MASUK & PULANG */
+    .jam-grid{
+      display:flex;
+      background:rgba(255,255,255,0.16);
+      border-radius:12px;
+      padding:12px 0;
     }
 
-    .presensi-datetime{
+    .jam-item{
+      flex:1;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+    }
+
+    .jam-item:first-child{
+      border-right:1px solid rgba(255,255,255,0.3);
+    }
+
+    .jam-label{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
       font-size:14px;
       opacity:0.95;
     }
 
-    #jamNow{
+    .jam-label .material-icons{
       font-size:16px;
+    }
+
+    .jam-val{
+      font-size:18px;
       font-weight:bold;
     }
 
+    /* LOKASI HP SAAT INI */
+    .lokasi-row{
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      margin-bottom:14px;
+      padding:0 2px;
+    }
+
+    .lokasi-row .material-icons{
+      font-size:24px;
+      color:#0d6efd;
+      margin-top:2px;
+      flex-shrink:0;
+    }
+
+    #alamatSekarang{
+      font-size:13px;
+      color:#666;
+      line-height:1.4;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+
+    /* KOTAK JARAK & TOMBOL BUKA MAP */
+    .jarak-card{
+      background:#e8f0fe;
+      border-radius:14px;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    .jarak-info{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .jarak-label{
+      font-size:12px;
+      color:#555;
+    }
+
+    #jarakSekolah{
+      font-size:20px;
+      font-weight:bold;
+      color:#111;
+    }
+
+    .btn-map{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      background:#0d6efd;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      font-size:13px;
+      font-weight:bold;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    .btn-map .material-icons{
+      font-size:18px;
+    }
+
+    /* KARTU LAPORAN BULANAN */
+    .laporan-card {
+      background: #fff;
+      margin-bottom: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border-left: 5px solid #e53935; /* Default merah */
+    }
+    .laporan-card.hadir { border-left-color: #2e7d32; }     /* Hijau: lengkap */
+    .laporan-card.sebagian { border-left-color: #fb8c00; }  /* Oranye: M0/P0/Sakit/Izin */
+    .laporan-card.libur { border-left-color: #fbc02d; }     /* Kuning: Minggu / HL */
+    .laporan-card.kosong { border-left-color: #cfd8dc; }    /* Abu: belum masuk tanggalnya */
+
+    .laporan-left .hari {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111;
+    }
+    .laporan-left .tanggal {
+      font-size: 12px;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    .laporan-right {
+      display: flex;
+      gap: 20px;
+      text-align: center;
+    }
+    .laporan-col {
+      min-width: 58px;
+    }
+    .laporan-col .col-label {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+    .laporan-col .col-val {
+      font-size: 15px;
+      font-weight: bold;
+      color: #111;
+    }
+    .val-merah { color: #e53935 !important; }
+    .val-oranye { color: #fb8c00 !important; }
+    .val-abu { color: #999 !important; }
 
 
     /* CONTENT */
@@ -608,61 +763,46 @@
   <div class="content">
     <!-- KHUSUS BERANDA -->
     <div id="berandaWrapper">
+      <!-- AREA BIRU -->
       <div class="presensi-header">
-        <div class="presensi-title">PRESENSI</div>
-        <div class="presensi-school">SMP NEGERI 12 PEKALONGAN</div>
+        <div id="tglNow">-</div>
+        <div id="jamNow">00:00:00</div>
 
-        <div class="presensi-datetime">
-          <div id="tglNow"></div>
-          <div id="jamNow"></div>
-        </div>
-      </div>
-      <div>
-        <!-- BARIS ALAMAT -->
-        <div style="
-          display:flex;
-          align-items:flex-start;
-          gap:5px;
-        ">
-          <span class="material-icons" style="
-            font-size:24px;
-            color:#1976d2;
-            margin-top:4px;
-          ">
-            place
-          </span>
+        <div class="jam-grid">
+          <div class="jam-item">
+            <div class="jam-label">
+              <span class="material-icons">schedule</span> Masuk
+            </div>
+            <div class="jam-val" id="jamMasukHariIni">-</div>
+          </div>
 
-          <div style="
-            font-size:13px;
-            color:#666;
-            line-height:1.4;
-          ">
-            Jln. Pantaisari 2 Pekalongan, Kelurahan Panjang Wetan, 
-            Kec. Pekalongan Utara, Kota Pekalongan
+          <div class="jam-item">
+            <div class="jam-label">
+              <span class="material-icons">schedule</span> Pulang
+            </div>
+            <div class="jam-val" id="jamPulangHariIni">-</div>
           </div>
         </div>
+      </div>
 
-        <!-- TOMBOL BUKA MAP -->
-        <div onclick="window.open('https://maps.google.com/?q=SMP+Negeri+12+Pekalongan','_blank')"
-            style="
-              margin-top:5px;
-              display:flex;
-              align-items:center;
-              justify-content:center;
-              gap:8px;
-              background:#1976d2;
-              color:#fff;
-              padding:10px;
-              border-radius:8px;
-              font-size:14px;
-              font-weight:bold;
-              cursor:pointer;
-            ">
+      <!-- LOKASI HP SAAT INI -->
+      <div class="lokasi-row">
+        <span class="material-icons">location_on</span>
+        <div id="alamatSekarang">Mendeteksi lokasi GPS...</div>
+      </div>
+
+      <!-- JARAK & TOMBOL BUKA MAP -->
+      <div class="jarak-card">
+        <div class="jarak-info">
+          <div class="jarak-label">Jarak ke SMP NEGERI 12</div>
+          <div id="jarakSekolah">Menghitung...</div>
+        </div>
+        <div class="btn-map" onclick="window.open('https://maps.google.com/?q=SMP+Negeri+12+Pekalongan','_blank')">
           <span class="material-icons">map</span>
           BUKA MAP
         </div>
-
       </div>
+
       <div class="riwayat-title">RIWAYAT PRESENSI</div>
       <div id="beranda">
         <i>Memuat data...</i>
@@ -861,7 +1001,6 @@ let cachePresensi = {};
 let selectedModerasi = null;
 let selectedPresensi = null;
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbxCfjK3yLod9CNpsuaqyRKFjDZqMlxO232JoUCVzYyCTi8w4X7eU0ig1gkTSVhK8xDc/exec";
 // Konfigurasi Firebase
 const firebaseConfig = {
   apiKey: "AIzaSyBQt8LVFVZ2C2v1LmjS82jT9TzcNvT5t8s",
@@ -876,19 +1015,6 @@ const firebaseConfig = {
 // Inisialisasi Firebase & Realtime Database
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
-function loginGAS(nisn){
-  return fetch(GAS_URL, {
-    method: "POST",
-    body: JSON.stringify({
-      action: "login",
-      nisn: nisn
-    }),
-    headers: {
-      "Content-Type": "application/json"
-    }
-  }).then(res => res.json());
-}
 
 function login(){
   const btn = document.getElementById('btnMasuk');
@@ -952,6 +1078,69 @@ function updateDateTime(){
   document.getElementById('jamNow').innerText = jam;
 }
 
+// Koordinat SMP Negeri 12 Pekalongan (sesuaikan titik presisinya di Google Maps jika perlu)
+const SEKOLAH_LAT = -6.8794;
+const SEKOLAH_LNG = 109.6848;
+
+// Fungsi menghitung jarak dua titik koordinat (Haversine formula)
+function hitungJarakMeter(lat1, lon1, lat2, lon2) {
+  const R = 6371000; // Radius bumi dalam meter
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+// Ambil lokasi GPS HP & ubah menjadi alamat
+function updateLokasiBeranda() {
+  const elAlamat = document.getElementById('alamatSekarang');
+  const elJarak = document.getElementById('jarakSekolah');
+
+  if (!navigator.geolocation) {
+    elAlamat.innerText = 'GPS tidak didukung di browser ini.';
+    elJarak.innerText = '-';
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+
+      // Hitung & tampilkan jarak ke SMP Negeri 12
+      const jarakMeter = hitungJarakMeter(lat, lng, SEKOLAH_LAT, SEKOLAH_LNG);
+      if (jarakMeter >= 1000) {
+        elJarak.innerText = (jarakMeter / 1000).toFixed(1).replace('.', ',') + ' Km';
+      } else {
+        elJarak.innerText = Math.round(jarakMeter) + ' m';
+      }
+
+      // Ubah koordinat menjadi alamat teks (menggunakan OpenStreetMap Nominatim gratis)
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.display_name) {
+            elAlamat.innerText = data.display_name;
+          } else {
+            elAlamat.innerText = `Koordinat: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          }
+        })
+        .catch(() => {
+          elAlamat.innerText = `Koordinat: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        });
+    },
+    err => {
+      elAlamat.innerText = 'Izin lokasi ditolak atau GPS belum aktif.';
+      elJarak.innerText = '-';
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
 // update tiap detik
 setInterval(updateDateTime, 1000);
 updateDateTime();
@@ -966,7 +1155,9 @@ function loadBeranda(){
   document.getElementById('presensi').classList.add('hidden');
   document.getElementById('qrKode').classList.add('hidden');
 
-  // 🔥 CEK CACHE
+  // Panggil update lokasi GPS & jarak ke sekolah setiap kali Beranda dibuka
+  updateLokasiBeranda();
+
   if(cacheBeranda){
     renderBeranda(cacheBeranda);
     return;
@@ -978,20 +1169,35 @@ function loadBeranda(){
     </div>
   `;
 
-  fetch(GAS_URL, {
-    method: "POST",
-    body: new URLSearchParams({
-      data: JSON.stringify({
-        action: "getBeranda",
-        nisn: user.nisn
-      })
+  // Ambil data bulan berjalan dari Firebase
+  const now = new Date();
+  const bulanKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+  db.ref(`presensi/${user.nisn}/${bulanKey}`).once('value')
+    .then(snapshot => {
+      // Tampilkan jam Masuk & Pulang hari ini di area biru
+      const dataHariIni = snapshot.child(todayKey).val();
+      document.getElementById('jamMasukHariIni').innerText =
+        (dataHariIni && (dataHariIni.jamMasuk || dataHariIni.jam)) ? (dataHariIni.jamMasuk || dataHariIni.jam) : '-';
+      document.getElementById('jamPulangHariIni').innerText =
+        (dataHariIni && dataHariIni.jamPulang) ? dataHariIni.jamPulang : '-';
+
+      const list = [];
+      if(snapshot.exists()){
+        snapshot.forEach(child => {
+          list.push(child.val());
+        });
+      }
+      // Urutkan dari yang terbaru di paling atas
+      list.reverse();
+      cacheBeranda = list;
+      renderBeranda(list);
     })
-  })
-  .then(res => res.json())
-  .then(data => {
-    cacheBeranda = data;
-    renderBeranda(data);
-  });
+    .catch(err => {
+      document.getElementById('beranda').innerHTML =
+        '<i>Gagal memuat data: ' + err.message + '</i>';
+    });
 }
 
 function renderBeranda(data){
@@ -1053,11 +1259,8 @@ function loadRiwayatModerasi(){
     return;
   }
 
-  const [th, bl] = val.split('-');
+  const key = val; // Format "YYYY-MM"
 
-  const key = th + '-' + bl;
-
-  // 🔥 CEK CACHE
   if(cacheModerasi[key]){
     renderModerasi(cacheModerasi[key]);
     return;
@@ -1069,22 +1272,23 @@ function loadRiwayatModerasi(){
     </div>
   `;
 
-  fetch(GAS_URL, {
-    method: "POST",
-    body: new URLSearchParams({
-      data: JSON.stringify({
-        action: "getModerasi",
-        nisn: user.nisn,
-        tahun: th,
-        bulan: bl
-      })
+  db.ref(`moderasi/${user.nisn}/${key}`).once('value')
+    .then(snapshot => {
+      const list = [];
+      if(snapshot.exists()){
+        snapshot.forEach(child => {
+          list.push(child.val());
+        });
+      }
+      // Urutkan dari pengajuan terbaru
+      list.reverse();
+      cacheModerasi[key] = list;
+      renderModerasi(list);
     })
-  })
-  .then(res => res.json())
-  .then(data => {
-    cacheModerasi[key] = data;
-    renderModerasi(data);
-  });
+    .catch(err => {
+      document.getElementById('listModerasi').innerHTML =
+        '<i>Gagal memuat data moderasi: ' + err.message + '</i>';
+    });
 }
 
 function renderModerasi(data){
@@ -1162,7 +1366,6 @@ function kirimModerasi(){
 
   const file = document.getElementById('fileSurat').files[0];
 
-  // 🔥 VALIDASI FILE WAJIB
   if(!file){
     statusDiv.style.display = 'block';
     statusDiv.style.color = 'red';
@@ -1170,97 +1373,65 @@ function kirimModerasi(){
     return;
   }
 
-  // 🔄 STATUS AWAL
   statusDiv.style.display = 'block';
   statusDiv.style.color = '#555';
-  statusDiv.innerText = 'Mengirim data ...';
-  // 🔥 KUNCI TOMBOL
+  statusDiv.innerText = 'Mengirim data ke Firebase...';
   btnKirim.disabled = true;
   btnKirim.innerText = 'Mengirim...';
 
-  const successHandler = (res)=>{
-    btnKirim.disabled = false;
-    btnKirim.innerText = 'Kirim';
-    if(res === 'success'){
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const fileBase64 = e.target.result; // Berisi data URL lengkap
+    const bulanKey = tglAwal.substring(0, 7); // Ambil "YYYY-MM" dari tglAwal
+
+    // Format tampilan tanggal agar rapi
+    const formatTgl = (tglStr) => {
+      const [y, m, d] = tglStr.split('-');
+      return `${d}/${m}/${y}`;
+    };
+    const teksTanggal = (tglAwal === tglAkhir)
+      ? formatTgl(tglAwal)
+      : `${formatTgl(tglAwal)} - ${formatTgl(tglAkhir)}`;
+
+    // Simpan ke Firebase dengan ID otomatis (push)
+    db.ref(`moderasi/${user.nisn}/${bulanKey}`).push({
+      nama: user.nama,
+      tglAwal: tglAwal,
+      tglAkhir: tglAkhir,
+      tanggal: teksTanggal,
+      keterangan: keterangan,
+      status: 'Menunggu', // Status awal sebelum disetujui admin
+      fileName: file.name,
+      fileData: fileBase64,
+      createdAt: new Date().toISOString()
+    })
+    .then(() => {
+      btnKirim.disabled = false;
+      btnKirim.innerText = 'Kirim';
       statusDiv.style.color = 'green';
-      statusDiv.innerText = '✅ Moderasi berhasil';
+      statusDiv.innerText = '✅ Moderasi berhasil dikirim';
 
-      // 🔥 HAPUS CACHE BIAR AMBIL DATA BARU
-      const val = document.getElementById('modTanggal').value;
-      const [th, bl] = val.split('-');
-      const key = th + '-' + bl;
-      delete cacheModerasi[key];
+      // Hapus cache bulan tersebut agar data terbaru langsung muncul
+      delete cacheModerasi[bulanKey];
+      delete cachePresensi[bulanKey]; // <-- Tambahkan di sini
+      const valFilter = document.getElementById('modTanggal').value;
+      if(valFilter === bulanKey){
+        loadRiwayatModerasi();
+      }
 
-      loadRiwayatModerasi();
-
-      // tutup otomatis
-      setTimeout(()=>{
+      setTimeout(() => {
         tutupFormModerasi();
         statusDiv.style.display = 'none';
       }, 1500);
-
-    }else{
-      statusDiv.style.color = 'red';
-      statusDiv.innerText = '❌ Gagal mengirim moderasi';
-    }
-  };
-
-  if(file){
-    const reader = new FileReader();
-    reader.onload = function(e){
-      const content = e.target.result.split(',')[1];
-  
-      fetch(GAS_URL, {
-        method: "POST",
-        body: new URLSearchParams({
-          data: JSON.stringify({
-            action: "submitModerasi",
-            nisn: user.nisn,
-            tglAwal: tglAwal,
-            tglAkhir: tglAkhir,
-            keterangan: keterangan,
-            fileName: file.name,
-            fileBase64: content
-          })
-        })
-      })
-      .then(res => res.json())
-      .then(successHandler)
-      .catch(()=>{
-        btnKirim.disabled = false;
-        btnKirim.innerText = 'Kirim';
-        statusDiv.style.color = 'red';
-        statusDiv.innerText = '❌ Gagal koneksi ke server';
-      });
-  
-    };
-    reader.readAsDataURL(file);
-  
-  }else{
-    fetch(GAS_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        action: "submitModerasi",
-        nisn: user.nisn,
-        tglAwal: tglAwal,
-        tglAkhir: tglAkhir,
-        keterangan: keterangan,
-        fileName: '',
-        fileBase64: ''
-      })
     })
-    .then(res => res.json())
-    .then(successHandler)
-    .catch(()=>{
+    .catch(err => {
       btnKirim.disabled = false;
       btnKirim.innerText = 'Kirim';
       statusDiv.style.color = 'red';
-      statusDiv.innerText = '❌ Gagal koneksi ke server';
+      statusDiv.innerText = '❌ Gagal mengirim: ' + err.message;
     });
-  }
+  };
+  reader.readAsDataURL(file);
 }
 
 function loadPresensi(){
@@ -1289,17 +1460,13 @@ function loadPresensi(){
 
 function loadPresensiBulanan(){
   const val = document.getElementById('presTanggal').value;
-
   if(!val){
     alert('Pilih bulan terlebih dahulu');
     return;
   }
 
-  const [th, bl] = val.split('-');
+  const key = val; // Format "YYYY-MM"
 
-  const key = th + '-' + bl;
-
-  // 🔥 CEK CACHE
   if(cachePresensi[key]){
     renderPresensi(cachePresensi[key]);
     return;
@@ -1311,59 +1478,153 @@ function loadPresensiBulanan(){
     </div>
   `;
 
-  fetch(GAS_URL, {
-    method: "POST",
-    body: new URLSearchParams({
-      data: JSON.stringify({
-        action: "getPresensi",
-        nisn: user.nisn,
-        tahun: th,
-        bulan: bl
-      })
-    })
+  // Ambil data presensi & moderasi bulan tersebut secara bersamaan
+  Promise.all([
+    db.ref(`presensi/${user.nisn}/${key}`).once('value'),
+    db.ref(`moderasi/${user.nisn}/${key}`).once('value')
+  ])
+  .then(([snapPresensi, snapModerasi]) => {
+    const dataPresensi = snapPresensi.exists() ? snapPresensi.val() : {};
+    const dataModerasiRaw = snapModerasi.exists() ? snapModerasi.val() : {};
+
+    // Petakan rentang tanggal moderasi ke masing-masing tanggal "YYYY-MM-DD"
+    const mapModerasi = {};
+    Object.values(dataModerasiRaw).forEach(mod => {
+      if(!mod.tglAwal || !mod.tglAkhir) return;
+      let curr = new Date(mod.tglAwal + 'T00:00:00');
+      const end = new Date(mod.tglAkhir + 'T00:00:00');
+      while(curr <= end){
+        const y = curr.getFullYear();
+        const m = String(curr.getMonth() + 1).padStart(2, '0');
+        const d = String(curr.getDate()).padStart(2, '0');
+        mapModerasi[`${y}-${m}-${d}`] = mod.keterangan || 'Izin';
+        curr.setDate(curr.getDate() + 1);
+      }
+    });
+
+    const [tahun, bulan] = key.split('-').map(Number);
+    const jumlahHari = new Date(tahun, bulan, 0).getDate();
+    const namaHari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const namaBulanPendek = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const list = [];
+
+    for(let d = 1; d <= jumlahHari; d++){
+      const tglObj = new Date(tahun, bulan - 1, d);
+      tglObj.setHours(0, 0, 0, 0);
+
+      const dStr = String(d).padStart(2, '0');
+      const mStr = String(bulan).padStart(2, '0');
+      const tglKey = `${tahun}-${mStr}-${dStr}`;
+
+      const itemPres = dataPresensi[tglKey];
+      const ketMod = mapModerasi[tglKey];
+      const isMinggu = tglObj.getDay() === 0;
+      const isFuture = tglObj > today;
+
+      let masuk = '-';
+      let pulang = '-';
+      let cardClass = 'kosong';
+      let masukClass = 'val-abu';
+      let pulangClass = 'val-abu';
+
+      if(isMinggu){
+        // Hari libur mingguan
+        masuk = 'HL';
+        pulang = 'HL';
+        cardClass = 'libur';
+        masukClass = 'val-merah';
+        pulangClass = 'val-merah';
+      } else if(isFuture){
+        // Belum memasuki tanggal tersebut
+        masuk = '-';
+        pulang = '-';
+        cardClass = 'kosong';
+        masukClass = 'val-abu';
+        pulangClass = 'val-abu';
+      } else if(ketMod){
+        // Ada pengajuan moderasi (Sakit / Izin)
+        masuk = ketMod;
+        pulang = ketMod;
+        cardClass = 'sebagian';
+        masukClass = 'val-oranye';
+        pulangClass = 'val-oranye';
+      } else {
+        const jamM = itemPres ? (itemPres.jamMasuk || itemPres.jam || '') : '';
+        const jamP = itemPres ? (itemPres.jamPulang || '') : '';
+
+        if(!jamM && !jamP){
+          // Tidak absen masuk & pulang
+          masuk = 'TK';
+          pulang = 'TK';
+          cardClass = 'kosong-merah'; // pakai default border merah
+          masukClass = 'val-merah';
+          pulangClass = 'val-merah';
+        } else if(!jamM && jamP){
+          // Tidak absen masuk saja
+          masuk = 'M0';
+          pulang = jamP.substring(0, 5);
+          cardClass = 'sebagian';
+          masukClass = 'val-merah';
+          pulangClass = '';
+        } else if(jamM && !jamP){
+          // Tidak absen pulang saja
+          masuk = jamM.substring(0, 5);
+          pulang = 'P0';
+          cardClass = 'sebagian';
+          masukClass = '';
+          pulangClass = 'val-merah';
+        } else {
+          // Lengkap masuk & pulang
+          masuk = jamM.substring(0, 5);
+          pulang = jamP.substring(0, 5);
+          cardClass = 'hadir';
+          masukClass = '';
+          pulangClass = '';
+        }
+      }
+
+      list.push({
+        hari: namaHari[tglObj.getDay()],
+        tanggal: `${d} ${namaBulanPendek[bulan - 1]} ${tahun}`,
+        masuk,
+        pulang,
+        cardClass,
+        masukClass,
+        pulangClass
+      });
+    }
+
+    cachePresensi[key] = list;
+    renderPresensi(list);
   })
-  .then(res => res.json())
-  .then(data => {
-    cachePresensi[key] = data;
-    renderPresensi(data);
+  .catch(err => {
+    document.getElementById('listPresensi').innerHTML =
+      '<i>Gagal memuat laporan: ' + err.message + '</i>';
   });
 }
 
 function renderPresensi(data){
   let html = '';
-  const today = new Date();
-  today.setHours(0,0,0,0);
-
   data.forEach(d => {
-    let info = d.info;
-    const tglData = new Date(d.rawTanggal);
-    tglData.setHours(0,0,0,0);
-
-    let statusLower = info.toLowerCase();
-
-    // hanya ubah jika BELUM tanggalnya dan status = tidak hadir
-    if(tglData > today && statusLower === 'tidak hadir'){
-      info = '-';
-      statusLower = '-'; // 🔥 update juga biar konsisten
-    }
-
-    // tentukan warna teks berdasarkan info
-    let color = '#000'; // hitam
-
-    if(statusLower === 'tidak hadir'){
-      color = 'red';
-    } else if(statusLower === 'sakit' || statusLower === 'izin'){
-      color = 'orange';
-    }
-
     html += `
-      <div class="card">
-        <div class="left">
+      <div class="laporan-card ${d.cardClass}">
+        <div class="laporan-left">
           <div class="hari">${d.hari}</div>
           <div class="tanggal">${d.tanggal}</div>
         </div>
-        <div style="text-align:right; color:${color}">
-          <div class="jam">${info}</div>
+        <div class="laporan-right">
+          <div class="laporan-col">
+            <div class="col-label">Masuk</div>
+            <div class="col-val ${d.masukClass}">${d.masuk}</div>
+          </div>
+          <div class="laporan-col">
+            <div class="col-label">Pulang</div>
+            <div class="col-val ${d.pulangClass}">${d.pulang}</div>
+          </div>
         </div>
       </div>
     `;
@@ -1480,14 +1741,66 @@ function matikanKamera(){
   }
 }
 
-function ambilFotoWajah(){
+function getJadwalPresensi(now) {
+  const day = now.getDay(); // 0=Minggu, 1=Senin, ..., 5=Jumat, 6=Sabtu
+  const menit = now.getHours() * 60 + now.getMinutes();
+
+  // Minggu libur
+  if (day === 0) {
+    return { tipe: null, pesan: 'Hari Minggu adalah hari libur.' };
+  }
+
+  // Rentang Absen Masuk: 06:00 (360) - 09:00 (540)
+  if (menit >= 360 && menit <= 540) {
+    return { tipe: 'masuk', pesan: 'Absen Masuk' };
+  }
+
+  // Tentukan jam pulang berdasarkan hari (dalam menit)
+  let mulaiPulang, batasPulang, teksJamPulang;
+  if (day >= 1 && day <= 4) { // Senin - Kamis: 14:00 - 16:00
+    mulaiPulang = 14 * 60;
+    batasPulang = 16 * 60;
+    teksJamPulang = '14:00 - 16:00';
+  } else if (day === 5) { // Jumat: 10:30 - 12:30
+    mulaiPulang = 10 * 60 + 30;
+    batasPulang = 12 * 60 + 30;
+    teksJamPulang = '10:30 - 12:30';
+  } else if (day === 6) { // Sabtu: 13:00 - 15:00
+    mulaiPulang = 13 * 60;
+    batasPulang = 15 * 60;
+    teksJamPulang = '13:00 - 15:00';
+  }
+
+  // Rentang Absen Pulang: jam pulang s.d. +2 jam sesudahnya
+  if (menit >= mulaiPulang && menit <= batasPulang) {
+    return { tipe: 'pulang', pesan: 'Absen Pulang' };
+  }
+
+  return {
+    tipe: null,
+    pesan: `Di luar jam presensi.\nMasuk: 06:00 - 09:00\nPulang hari ini: ${teksJamPulang}`
+  };
+}
+
+function ambilFotoWajah() {
   const video = document.getElementById('videoWajah');
   const canvas = document.getElementById('canvasWajah');
   const statusScan = document.getElementById('statusScan');
   const btn = document.getElementById('btnAmbilFoto');
 
-  if(!streamKamera){
+  if (!streamKamera) {
     alert('Kamera belum siap!');
+    return;
+  }
+
+  const now = new Date();
+  const jadwal = getJadwalPresensi(now);
+
+  // Cek apakah sekarang masuk jam presensi
+  if (!jadwal.tipe) {
+    statusScan.innerText = '⚠️ ' + jadwal.pesan.replace(/\n/g, ' | ');
+    statusScan.style.color = '#e65100';
+    alert(jadwal.pesan);
     return;
   }
 
@@ -1503,47 +1816,68 @@ function ambilFotoWajah(){
   // Ubah ke Base64 dengan kompresi 0.5
   const fotoBase64 = canvas.toDataURL('image/jpeg', 0.5);
 
-  // Siapkan tanggal dan jam hari ini
-  const now = new Date();
   const tahun = now.getFullYear();
   const bulan = String(now.getMonth() + 1).padStart(2, '0');
   const tgl = String(now.getDate()).padStart(2, '0');
-  const tanggalKey = `${tahun}-${bulan}-${tgl}`; // Contoh: 2027-01-01
-  const bulanKey = `${tahun}-${bulan}`;          // Contoh: 2027-01
+  const tanggalKey = `${tahun}-${bulan}-${tgl}`;
+  const bulanKey = `${tahun}-${bulan}`;
   const jamSekarang = now.toLocaleTimeString('id-ID', { hour12: false });
   const hariSekarang = now.toLocaleDateString('id-ID', { weekday: 'long' });
 
   btn.disabled = true;
   btn.innerText = 'Menyimpan...';
-  statusScan.innerText = 'Menyimpan data presensi ke Firebase...';
+  statusScan.innerText = `Menyimpan ${jadwal.pesan} ke Firebase...`;
   statusScan.style.color = '#1976d2';
 
-  // Simpan ke Firebase Realtime Database
   const pathPresensi = `presensi/${user.nisn}/${bulanKey}/${tanggalKey}`;
-  db.ref(pathPresensi).set({
-    nama: user.nama,
-    hari: hariSekarang,
-    tanggal: `${tgl}/${bulan}/${tahun}`,
-    jam: jamSekarang,
-    status: 'Hadir',
-    foto: fotoBase64
-  })
-  .then(() => {
-    btn.disabled = false;
-    btn.innerText = 'AMBIL FOTO & PRESENSI';
-    statusScan.innerText = `✅ Presensi berhasil pada jam ${jamSekarang}`;
-    statusScan.style.color = 'green';
+  const refHariIni = db.ref(pathPresensi);
 
-    // Kosongkan cache agar Beranda & Laporan langsung memuat data terbaru
-    cacheBeranda = null;
-    delete cachePresensi[bulanKey];
-  })
-  .catch(err => {
-    btn.disabled = false;
-    btn.innerText = 'AMBIL FOTO & PRESENSI';
-    statusScan.innerText = '❌ Gagal menyimpan: ' + err.message;
-    statusScan.style.color = 'red';
-  });
+  refHariIni.once('value')
+    .then(snapshot => {
+      const existing = snapshot.val() || {};
+
+      // Cegah absen ganda di sesi yang sama
+      if (jadwal.tipe === 'masuk' && existing.jamMasuk) {
+        throw new Error(`Anda sudah absen Masuk hari ini pada jam ${existing.jamMasuk}`);
+      }
+      if (jadwal.tipe === 'pulang' && existing.jamPulang) {
+        throw new Error(`Anda sudah absen Pulang hari ini pada jam ${existing.jamPulang}`);
+      }
+
+      const dataUpdate = {
+        nama: user.nama,
+        hari: hariSekarang,
+        tanggal: `${tgl}/${bulan}/${tahun}`,
+        status: 'Hadir'
+      };
+
+      if (jadwal.tipe === 'masuk') {
+        dataUpdate.jamMasuk = jamSekarang;
+        dataUpdate.fotoMasuk = fotoBase64;
+      } else {
+        dataUpdate.jamPulang = jamSekarang;
+        dataUpdate.fotoPulang = fotoBase64;
+      }
+
+      // Gunakan update() agar data jamMasuk tidak hilang saat absen Pulang
+      return refHariIni.update(dataUpdate);
+    })
+    .then(() => {
+      btn.disabled = false;
+      btn.innerText = 'AMBIL FOTO & PRESENSI';
+      statusScan.innerText = `✅ ${jadwal.pesan} berhasil pada jam ${jamSekarang}`;
+      statusScan.style.color = 'green';
+
+      // Kosongkan cache agar Beranda & Laporan langsung memuat data terbaru
+      cacheBeranda = null;
+      delete cachePresensi[bulanKey];
+    })
+    .catch(err => {
+      btn.disabled = false;
+      btn.innerText = 'AMBIL FOTO & PRESENSI';
+      statusScan.innerText = '⚠️ ' + err.message;
+      statusScan.style.color = 'red';
+    });
 }
 
 function loadLastPage(){
