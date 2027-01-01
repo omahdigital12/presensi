@@ -33,7 +33,7 @@
       padding-right:20px;     /* 🔥 kanan */
     }
 
-    .hidden{display:none}
+    .hidden { display: none !important; }
     
     input,button{
       width:100%;padding:12px;font-size:16px;margin-top:10px
@@ -865,6 +865,415 @@
       max-width: 420px;
       z-index: 9999 !important;
     }
+    /* ===== HALAMAN BUAT MODERASI BARU ===== */
+    #buatModerasiPage {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      z-index: 150;
+      overflow-y: auto;
+      padding: 16px 18px 40px;
+    }
+
+    .bm-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .bm-header .material-icons {
+      font-size: 26px;
+      color: #111;
+      cursor: pointer;
+    }
+    .bm-header-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .bm-group {
+      margin-bottom: 18px;
+    }
+    .bm-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 8px;
+    }
+    .bm-label span {
+      color: #e53935;
+    }
+
+    .bm-select-box {
+      background: #eceff1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      color: #111;
+      cursor: pointer;
+      min-height: 22px;
+    }
+    .bm-select-box.disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .bm-select-box .placeholder {
+      color: #666;
+    }
+    .bm-select-box .material-icons {
+      color: #555;
+      font-size: 22px;
+    }
+
+    .bm-upload-box {
+      border: 2px dashed #bdbdbd;
+      background: #e8e8e8;
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .bm-upload-box .material-icons {
+      font-size: 56px;
+      color: #888;
+    }
+    .bm-upload-text {
+      font-size: 14px;
+      color: #666;
+    }
+    .bm-file-name {
+      font-size: 13px;
+      color: #0d6efd;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .bm-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #eceff1;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      min-height: 110px;
+      resize: none;
+      outline: none;
+    }
+
+    .bm-required-note {
+      font-size: 12px;
+      color: #e53935;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .bm-btn-simpan {
+      width: 100%;
+      height: 48px;
+      background: #0b63ce;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0;
+    }
+
+    /* BOTTOM SHEET */
+    .bs-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+    }
+    .bs-sheet {
+      background: #fff;
+      width: 100%;
+      max-height: 75vh;
+      border-radius: 22px 22px 0 0;
+      padding: 12px 18px 24px;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .bs-handle {
+      width: 42px;
+      height: 4px;
+      background: #555;
+      border-radius: 4px;
+      margin: 0 auto 16px;
+    }
+    .bs-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 12px;
+    }
+    .bs-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .bs-item:last-child { border-bottom: none; }
+    .bs-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e8f0fe;
+      color: #0b63ce;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bs-badge .material-icons { font-size: 20px; }
+    .bs-text-title {
+      font-size: 15px;
+      color: #111;
+      line-height: 1.35;
+    }
+    .bs-text-sub {
+      font-size: 12px;
+      color: #0b63ce;
+      margin-top: 2px;
+    }
+
+    /* ===== TOAST PEMBERITAHUAN HIJAU ===== */
+    .toast-notif {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      background: #43a047;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 9999;
+      animation: slideDown 0.3s ease;
+    }
+    .toast-notif .material-icons { font-size: 28px; }
+    .toast-title { font-size: 16px; font-weight: bold; }
+    .toast-msg { font-size: 14px; opacity: 0.95; margin-top: 2px; }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===== KARTU RIWAYAT MODERASI BARU ===== */
+    .mod-card-new {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 6px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .mod-card-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #e8f0fe;
+      color: #0b63ce;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mod-card-mid { flex: 1; }
+    .mod-card-title { font-size: 16px; font-weight: 500; color: #111; }
+    .mod-card-date {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mod-card-date .material-icons { font-size: 16px; color: #0b63ce; }
+    .mod-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .mod-card-jenis { font-size: 12px; color: #333; font-weight: 600; text-transform: uppercase; }
+    .mod-status-pill {
+      background: #ffb300;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+    }
+    .mod-status-pill.disetujui { background: #43a047; }
+    .mod-status-pill.ditolak { background: #e53935; }
+
+    /* ===== HALAMAN DETAIL MODERASI ===== */
+    #detailModerasiPage {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      z-index: 160;
+      overflow-y: auto;
+      padding: 16px 18px 90px;
+    }
+    .dm-card {
+      background: #f4f6f8;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .dm-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e6e9ec;
+    }
+    .dm-item:last-child { border-bottom: none; }
+    .dm-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e3ecf8;
+      color: #0b63ce;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dm-icon .material-icons { font-size: 20px; }
+    .dm-text { flex: 1; }
+    .dm-label { font-size: 15px; font-weight: 500; color: #111; }
+    .dm-val { font-size: 13px; color: #555; margin-top: 3px; line-height: 1.4; }
+    .dm-fab-delete {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ef5350;
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(239,83,80,0.4);
+      cursor: pointer;
+    }
+    /* ===== BANNER INSTALASI PWA ===== */
+    .pwa-banner {
+      position: fixed;
+      bottom: 80px; /* Diberi jarak di atas bottom navigation */
+      left: 16px;
+      right: 16px;
+      background: #172554;
+      color: #fff;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+      border: 1px solid #1e40af;
+      z-index: 9990;
+      transition: all 0.3s ease;
+    }
+    @media (min-width: 768px) {
+      .pwa-banner {
+        left: auto;
+        right: 24px;
+        bottom: 24px;
+        width: 380px;
+      }
+    }
+    .pwa-banner-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pwa-banner-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .pwa-banner-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .pwa-banner-title {
+      margin: 0;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fff;
+    }
+    .pwa-banner-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #bfdbfe;
+      line-height: 1.45;
+    }
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pwa-btn-install {
+      width: auto !important;
+      margin-top: 0 !important;
+      padding: 7px 14px !important;
+      background: #fbbf24 !important;
+      color: #172554 !important;
+      font-weight: bold;
+      font-size: 12px !important;
+      border: none;
+      border-radius: 8px !important;
+      cursor: pointer;
+    }
+    .pwa-btn-dismiss {
+      width: auto !important;
+      margin-top: 0 !important;
+      padding: 7px 12px !important;
+      background: #1e3a8a !important;
+      color: #bfdbfe !important;
+      font-weight: 500;
+      font-size: 12px !important;
+      border: none;
+      border-radius: 8px !important;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -888,13 +1297,20 @@
     Silahkan masuk ke akun anda untuk mengakses aplikasi
   </div>
 
-  <!-- TYPE TEXT agar NISN 0 depan tidak hilang -->
-  <input type="text" id="nisn" placeholder="Masukkan NISN"
-       inputmode="numeric" pattern="[0-9]*" maxlength="10">
+  <!-- TYPE TEXT agar angka 0 di depan NIK tidak hilang -->
+  <input type="text" id="nisn" placeholder="Masukkan NIK (16 digit)"
+         inputmode="numeric" pattern="[0-9]*" maxlength="16">
+  <div style="position:relative; margin-top:10px; margin-bottom:10px;">
+    <input type="password" id="loginPassword" placeholder="Masukkan Password"
+           style="width:100%; padding-right:40px; margin:0; box-sizing:border-box;">
+    <span class="material-icons" onclick="togglePwd('loginPassword', this)"
+          style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; color:#666; font-size:20px;">
+      visibility_off
+    </span>
+  </div>
   <button id="btnMasuk" onclick="login()">
     <span id="btnText">Masuk</span>
   </button>
-
 </div>
 
 <!-- APP -->
@@ -986,56 +1402,6 @@
                 box-shadow:0 3px 6px rgba(0,0,0,0.2);
                 cursor:pointer;
               ">+</button>
-      <!-- Form Moderasi Overlay -->
-      <div id="overlayModerasi" class="hidden" 
-          style="
-            position:fixed;top:0;left:0;width:100%;height:100%;
-            background:rgba(0,0,0,0.5);justify-content:center;align-items:center;
-            z-index:100;
-          ">
-        <div style="
-              background:#fff;padding:14px;padding-bottom:20px;border-radius:8px;width:95%;max-width:420px;max-height:90vh;overflow-y:auto;
-              box-shadow:0 3px 6px rgba(0,0,0,0.2);
-            ">
-          <h3 style="font-size:18px;margin-top:5px;margin-bottom:5px;">Buat Moderasi</h3>
-          <label>Tanggal Awal</label>
-          <input type="date" id="tglAwal">
-          <label>Tanggal Akhir</label>
-          <input type="date" id="tglAkhir">
-          <label>Keterangan</label>
-          <select id="ketModerasi">
-            <option value="">-- Pilih Keterangan --</option>
-            <option value="Sakit">Sakit</option>
-            <option value="Izin">Izin</option>
-          </select>
-          <label>Upload Surat</label>
-          <input type="file" id="fileSurat">
-          
-          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
-            <button onclick="kirimModerasi()" 
-              style="flex:1;background:#1976d2;color:#fff;
-                    height:30px;font-size:16px;border-radius:6px;
-                    display:flex;align-items:center;justify-content:center;">
-              Kirim
-            </button>
-
-            <button onclick="tutupFormModerasi()" 
-              style="flex:1;background:#ccc;color:#000;
-                    height:30px;font-size:16px;border-radius:6px;
-                    display:flex;align-items:center;justify-content:center;">
-              Batal
-            </button>
-          </div>
-          <div id="statusModerasi"
-              style="
-                margin-top:5px;
-                text-align:center;
-                font-size:12px;
-                display:none;
-              ">
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- PRESENSI -->
@@ -1084,6 +1450,179 @@
         z-index:9998;
       "></div>
 
+  </div>
+
+  <!-- HALAMAN BUAT MODERASI BARU -->
+  <div id="buatModerasiPage" class="hidden">
+    <div class="bm-header">
+      <span class="material-icons" onclick="tutupFormModerasi()">arrow_back</span>
+      <div class="bm-header-title">Buat Moderasi</div>
+    </div>
+
+    <!-- Jenis Presensi -->
+    <div class="bm-group">
+      <label class="bm-label">Jenis Presensi<span>*</span></label>
+      <div class="bm-select-box" onclick="bukaSheet('sheetJenisPresensi')">
+        <span id="txtJenisPresensi" class="placeholder">Pilih jenis presensi</span>
+        <span class="material-icons">unfold_more</span>
+      </div>
+    </div>
+
+    <!-- Jenis Moderasi -->
+    <div class="bm-group">
+      <label class="bm-label">Jenis Moderasi<span>*</span></label>
+      <div class="bm-select-box disabled" id="boxJenisModerasi" onclick="bukaSheetJenisModerasi()">
+        <span id="txtJenisModerasi" class="placeholder">Pilih jenis presensi terlebih dahulu</span>
+        <span class="material-icons">unfold_more</span>
+      </div>
+    </div>
+
+    <!-- Upload Berkas (muncul otomatis jika BD / DD) -->
+    <div class="bm-group hidden" id="groupUploadBerkas">
+      <label class="bm-label">Berkas<span>*</span></label>
+      <div class="bm-upload-box" onclick="document.getElementById('fileSurat').click()">
+        <span class="material-icons">note_add</span>
+        <div class="bm-upload-text">Tap untuk memilih berkas</div>
+        <div id="namaFileSurat" class="bm-file-name"></div>
+      </div>
+      <input type="file" id="fileSurat" class="hidden" onchange="updateNamaFileSurat(this)">
+    </div>
+
+    <!-- Rentang Tanggal (Dari - Sampai) -->
+    <div class="bm-group">
+      <label class="bm-label">Dari - Sampai<span>*</span></label>
+      <div class="bm-select-box disabled" id="boxRentangTanggal" onclick="bukaPickerRentang()">
+        <span id="txtRentangTanggal" class="placeholder">Pilih jenis moderasi terlebih dahulu</span>
+        <span class="material-icons">date_range</span>
+      </div>
+      <input type="text" id="inputRentangTanggal" style="width:1px;height:1px;opacity:0;position:absolute;pointer-events:none;">
+    </div>
+
+    <!-- Keterangan -->
+    <div class="bm-group">
+      <label class="bm-label">Keterangan<span>*</span></label>
+      <textarea id="ketModerasi" class="bm-textarea" placeholder="Ketikkan keterangan..."></textarea>
+    </div>
+
+    <div class="bm-required-note">* Wajib diisi</div>
+
+    <button id="btnSimpanModerasi" class="bm-btn-simpan" onclick="kirimModerasi()">Simpan</button>
+    <div id="statusModerasi" style="margin-top:10px;text-align:center;font-size:13px;display:none;"></div>
+  </div>
+
+  <!-- BOTTOM SHEET: JENIS PRESENSI -->
+  <div id="sheetJenisPresensi" class="bs-overlay hidden" onclick="tutupSheet('sheetJenisPresensi')">
+    <div class="bs-sheet" onclick="event.stopPropagation()">
+      <div class="bs-handle"></div>
+      <div class="bs-title">Pilih Jenis Presensi</div>
+
+      <div class="bs-item" onclick="pilihJenisPresensi('Masuk')">
+        <div class="bs-badge"><span class="material-icons">login</span></div>
+        <div class="bs-text-title">Masuk</div>
+      </div>
+      <div class="bs-item" onclick="pilihJenisPresensi('Pulang')">
+        <div class="bs-badge"><span class="material-icons">logout</span></div>
+        <div class="bs-text-title">Pulang</div>
+      </div>
+      <div class="bs-item" onclick="pilihJenisPresensi('Semua')">
+        <div class="bs-badge"><span class="material-icons">grid_view</span></div>
+        <div class="bs-text-title">Semua</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET: JENIS MODERASI -->
+  <div id="sheetJenisModerasi" class="bs-overlay hidden" onclick="tutupSheet('sheetJenisModerasi')">
+    <div class="bs-sheet" onclick="event.stopPropagation()">
+      <div class="bs-handle"></div>
+      <div class="bs-title">Pilih Jenis Moderasi</div>
+      <div id="listJenisModerasi"></div>
+    </div>
+  </div>
+
+  <!-- TOAST PEMBERITAHUAN -->
+  <div id="toastNotif" class="toast-notif hidden">
+    <span class="material-icons">check_circle_outline</span>
+    <div>
+      <div class="toast-title">Pemberitahuan!</div>
+      <div class="toast-msg" id="toastMsg">Moderasi berhasil dibuat</div>
+    </div>
+  </div>
+
+  <!-- HALAMAN DETAIL MODERASI -->
+  <div id="detailModerasiPage" class="hidden">
+    <div class="bm-header">
+      <span class="material-icons" onclick="tutupDetailModerasi()">arrow_back</span>
+      <div class="bm-header-title">Detail Moderasi</div>
+    </div>
+
+    <div class="dm-card">
+      <div class="dm-item">
+        <div class="dm-icon"><span class="material-icons">label_important_outline</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Jenis Presensi</div>
+          <div class="dm-val" id="dmJenisPresensi">-</div>
+        </div>
+      </div>
+
+      <div class="dm-item">
+        <div class="dm-icon" id="dmKode">-</div>
+        <div class="dm-text">
+          <div class="dm-label">Jenis Moderasi</div>
+          <div class="dm-val" id="dmNamaModerasi">-</div>
+        </div>
+      </div>
+
+      <div class="dm-item" id="dmBerkasItem" style="cursor:pointer;" onclick="lihatBerkasModerasi()">
+        <div class="dm-icon"><span class="material-icons">picture_as_pdf</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Berkas</div>
+          <div class="dm-val" id="dmBerkasText">Tap di sini untuk melihat berkas</div>
+        </div>
+        <span class="material-icons" style="color:#aaa;">chevron_right</span>
+      </div>
+
+      <div class="dm-item">
+        <div class="dm-icon"><span class="material-icons">text_fields</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Keterangan</div>
+          <div class="dm-val" id="dmKeterangan">-</div>
+        </div>
+      </div>
+
+      <div class="dm-item">
+        <div class="dm-icon"><span class="material-icons">checklist</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Status</div>
+          <div style="margin-top:6px;">
+            <span id="dmStatusPill" class="mod-status-pill">
+              <span class="material-icons" style="font-size:14px;">hourglass_empty</span>
+              <span id="dmStatusText">DIPROSES</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dm-item">
+        <div class="dm-icon"><span class="material-icons">calendar_today</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Tanggal</div>
+          <div class="dm-val" id="dmTanggal">-</div>
+        </div>
+      </div>
+
+      <div class="dm-item">
+        <div class="dm-icon"><span class="material-icons">event_note</span></div>
+        <div class="dm-text">
+          <div class="dm-label">Terakhir Diperbarui</div>
+          <div class="dm-val" id="dmUpdated">-</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="dm-fab-delete" onclick="hapusModerasiSaatIni()">
+      <span class="material-icons">delete_outline</span>
+    </button>
   </div>
 
   <!-- HALAMAN PROFIL -->
@@ -1203,7 +1742,7 @@
           <label>Kata Sandi Lama</label>
           <input type="password" id="pwdLama" placeholder="••••••••">
         </div>
-        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdLama')">visibility_off</span>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdLama', this)">visibility_off</span>
       </div>
       <div class="pwd-box">
         <span class="material-icons">vpn_key</span>
@@ -1211,7 +1750,7 @@
           <label>Kata Sandi Baru</label>
           <input type="password" id="pwdBaru" placeholder="••••••••">
         </div>
-        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdBaru')">visibility_off</span>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdBaru', this)">visibility_off</span>
       </div>
       <div class="pwd-box">
         <span class="material-icons">vpn_key</span>
@@ -1219,9 +1758,9 @@
           <label>Konfirmasi Kata Sandi Baru</label>
           <input type="password" id="pwdKonfirmasi" placeholder="••••••••">
         </div>
-        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdKonfirmasi')">visibility_off</span>
+        <span class="material-icons" style="cursor:pointer;" onclick="togglePwd('pwdKonfirmasi', this)">visibility_off</span>
       </div>
-      <button onclick="simpanKataSandi()" style="background:#0d6efd; height:46px; border-radius:12px; font-weight:bold; font-size:15px;">
+      <button id="btnSimpanSandi" onclick="simpanKataSandi()" style="background:#0d6efd; height:46px; border-radius:12px; font-weight:bold; font-size:15px;">
         Simpan Perubahan
       </button>
     </div>
@@ -1322,9 +1861,27 @@
       <span>Profil</span>
     </div>
   </div>
-
 </div>
-
+<!-- Banner Instalasi Aplikasi (PWA) -->
+<div id="pwa-install-banner" class="pwa-banner hidden">
+  <div class="pwa-banner-inner">
+    <img src="./icon-192.png" alt="Logo Aplikasi" class="pwa-banner-logo">
+    <div class="pwa-banner-content">
+      <h4 class="pwa-banner-title">Pasang Presensi SMPN 12</h4>
+      <p id="pwa-install-desc" class="pwa-banner-desc">
+        Instal aplikasi di layar utama untuk akses lebih cepat dan tampilan layar penuh.
+      </p>
+      <div class="pwa-banner-actions">
+        <button id="pwa-install-btn" type="button" class="pwa-btn-install">
+          Instal Sekarang
+        </button>
+        <button id="pwa-dismiss-btn" type="button" class="pwa-btn-dismiss">
+          Nanti
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 let user = {}
 let cacheBeranda = null;
@@ -1349,55 +1906,59 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 function login(){
+  const nik = document.getElementById('nisn').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
   const btn = document.getElementById('btnMasuk');
   const text = document.getElementById('btnText');
-  const idGuru = document.getElementById('nisn').value.trim(); // Disamakan menjadi idGuru
 
-  if(!idGuru){
-    alert('Masukkan ID Guru / NIK');
+  if(!nik){
+    alert('NIK wajib diisi');
+    return;
+  }
+  if(!password){
+    alert('Password wajib diisi');
     return;
   }
 
   btn.disabled = true;
   btn.classList.add('loading-state');
-  text.innerText = 'Memproses...';
+  text.innerText = 'Memeriksa...';
 
-  // Baca data guru non-ASN langsung dari Firebase Realtime Database
-  db.ref('guru_non_asn/' + idGuru).once('value')
+  db.ref(`guru_non_asn/${nik}`).once('value')
     .then(snapshot => {
       if(!snapshot.exists()){
-        alert('ID Guru tidak ditemukan');
-        btn.disabled = false;
-        btn.classList.remove('loading-state');
-        text.innerText = 'Masuk';
-        return;
+        throw new Error('NIK tidak terdaftar');
       }
 
       const res = snapshot.val();
-      user = {
-        nisn: idGuru,     // Disimpan sebagai user.nisn agar cocok dengan fungsi lain (QR, Beranda, dll.)
-        nama: res.nama
-      };
+      // Jika field password belum ada di Firebase, gunakan default "123456"
+      const passwordAsli = res.password ? String(res.password) : '123456';
 
+      if(password !== passwordAsli){
+        throw new Error('Password salah');
+      }
+
+      // Login berhasil
       user = {
-        nisn: idGuru,
+        nisn: nik,
         nama: res.nama,
+        email: res.email || '',
         fotoProfil: res.fotoProfil || ''
       };
-      updateHeaderAvatar(user.fotoProfil);
 
       localStorage.setItem('user', JSON.stringify(user));
+
+      document.getElementById('nama').innerText = user.nama;
+      document.getElementById('nisnView').innerText = 'NIK ' + user.nisn;
+      updateHeaderAvatar(user.fotoProfil);
 
       document.getElementById('login').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
 
-      document.getElementById('nama').innerText = user.nama;
-      document.getElementById('nisnView').innerText = user.nisn;
-
-      loadBeranda();
+      loadLastPage();
     })
     .catch(err => {
-      alert('Gagal koneksi ke Firebase: ' + err.message);
+      alert(err.message);
       btn.disabled = false;
       btn.classList.remove('loading-state');
       text.innerText = 'Masuk';
@@ -1509,28 +2070,74 @@ function loadBeranda(){
     </div>
   `;
 
-  // Ambil data bulan berjalan dari Firebase
+  // Ambil data bulan berjalan dari Firebase (otomatis reset saat ganti bulan)
   const now = new Date();
   const bulanKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   db.ref(`presensi/${user.nisn}/${bulanKey}`).once('value')
     .then(snapshot => {
-      // Tampilkan jam Masuk & Pulang hari ini di area biru
+      // Tampilkan jam Masuk & Pulang hari ini di kartu biru Beranda
       const dataHariIni = snapshot.child(todayKey).val();
       document.getElementById('jamMasukHariIni').innerText =
-        (dataHariIni && (dataHariIni.jamMasuk || dataHariIni.jam)) ? (dataHariIni.jamMasuk || dataHariIni.jam) : '-';
+        (dataHariIni && dataHariIni.jamMasuk) ? dataHariIni.jamMasuk : '-';
       document.getElementById('jamPulangHariIni').innerText =
         (dataHariIni && dataHariIni.jamPulang) ? dataHariIni.jamPulang : '-';
 
+      const namaBulanPendek = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
       const list = [];
+
       if(snapshot.exists()){
         snapshot.forEach(child => {
-          list.push(child.val());
+          const item = child.val();
+          const keyTgl = child.key; // Format: YYYY-MM-DD
+          const [th, bl, tg] = keyTgl.split('-');
+
+          const jamM = item.jamMasuk || '';
+          const jamP = item.jamPulang || '';
+
+          // Jika tidak ada presensi masuk maupun pulang sama sekali, lewati (jangan tampilkan)
+          if(!jamM && !jamP){
+            return;
+          }
+
+          let masuk = '-';
+          let pulang = '-';
+          let cardClass = 'hadir';
+          let masukClass = '';
+          let pulangClass = '';
+
+          if(!jamM && jamP){
+            masuk = '-';
+            pulang = jamP.substring(0, 5);
+            cardClass = 'sebagian';
+            masukClass = 'val-abu';
+          } else if(jamM && !jamP){
+            masuk = jamM.substring(0, 5);
+            pulang = '-';
+            cardClass = 'sebagian';
+            pulangClass = 'val-abu';
+          } else {
+            masuk = jamM.substring(0, 5);
+            pulang = jamP.substring(0, 5);
+            cardClass = 'hadir';
+          }
+
+          list.push({
+            keyTgl,
+            hari: item.hari || '-',
+            tanggal: `${parseInt(tg, 10)} ${namaBulanPendek[parseInt(bl, 10) - 1]} ${th}`,
+            masuk,
+            pulang,
+            cardClass,
+            masukClass,
+            pulangClass
+          });
         });
       }
-      // Urutkan dari yang terbaru di paling atas
-      list.reverse();
+
+      // Urutkan dari tanggal terbaru di paling atas
+      list.sort((a, b) => b.keyTgl.localeCompare(a.keyTgl));
       cacheBeranda = list;
       renderBeranda(list);
     })
@@ -1543,23 +2150,30 @@ function loadBeranda(){
 function renderBeranda(data){
   if(data.length === 0){
     document.getElementById('beranda').innerHTML =
-      '<i>Belum ada data presensi</i>';
+      '<i>Belum ada data presensi bulan ini</i>';
     return;
   }
 
-  let html='';
-  data.forEach(d=>{
-    html+=`
-    <div class="card">
-      <div class="left">
-        <div class="hari">${d.hari}</div>
-        <div class="tanggal">${d.tanggal}</div>
+  let html = '';
+  data.forEach(d => {
+    html += `
+      <div class="laporan-card ${d.cardClass}">
+        <div class="laporan-left">
+          <div class="hari">${d.hari}</div>
+          <div class="tanggal">${d.tanggal}</div>
+        </div>
+        <div class="laporan-right">
+          <div class="laporan-col">
+            <div class="col-label">Masuk</div>
+            <div class="col-val ${d.masukClass}">${d.masuk}</div>
+          </div>
+          <div class="laporan-col">
+            <div class="col-label">Pulang</div>
+            <div class="col-val ${d.pulangClass}">${d.pulang}</div>
+          </div>
+        </div>
       </div>
-      <div style="text-align:right">
-        <div class="status">${d.status}</div>
-        <div class="jam">${d.jam}</div>
-      </div>
-    </div>`;
+    `;
   });
 
   document.getElementById('beranda').innerHTML = html;
@@ -1574,7 +2188,6 @@ function loadModerasi(){
   document.getElementById('presensi').classList.add('hidden');
   document.getElementById('profilPage').classList.add('hidden');
 
-  // 🔥 DEFAULT BULAN BERJALAN
   if(!selectedModerasi){
     const now = new Date();
     const bulan = String(now.getMonth() + 1).padStart(2,'0');
@@ -1586,192 +2199,345 @@ function loadModerasi(){
   document.getElementById('labelModerasi').innerText =
     formatBulanTahun(selectedModerasi);
 
-  // 🔥 load data
   loadRiwayatModerasi();
-  }
+}
+
+let currentDetailMod = null;
+
+function formatTanggalPendek(str) {
+  if (!str) return '-';
+  const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const [y, m, d] = str.split('-');
+  return `${parseInt(d, 10)} ${bln[parseInt(m, 10) - 1]} ${y}`;
+}
+
+function tampilToast(pesan) {
+  const el = document.getElementById('toastNotif');
+  document.getElementById('toastMsg').innerText = pesan;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 3000);
+}
 
 function loadRiwayatModerasi(){
   const val = document.getElementById('modTanggal').value;
-
   if(!val){
-    document.getElementById('listModerasi').innerHTML =
-      '<i>Pilih bulan terlebih dahulu</i>';
+    document.getElementById('listModerasi').innerHTML = '<i>Pilih bulan terlebih dahulu</i>';
     return;
   }
-
-  const key = val; // Format "YYYY-MM"
-
+  const key = val;
   if(cacheModerasi[key]){
     renderModerasi(cacheModerasi[key]);
     return;
   }
-
-  document.getElementById('listModerasi').innerHTML = `
-    <div class="loader">
-      <div class="spinner"></div>
-    </div>
-  `;
+  document.getElementById('listModerasi').innerHTML = `<div class="loader"><div class="spinner"></div></div>`;
 
   db.ref(`moderasi/${user.nisn}/${key}`).once('value')
     .then(snapshot => {
       const list = [];
       if(snapshot.exists()){
         snapshot.forEach(child => {
-          list.push(child.val());
+          list.push({ id: child.key, bulanKey: key, ...child.val() });
         });
       }
-      // Urutkan dari pengajuan terbaru
       list.reverse();
       cacheModerasi[key] = list;
       renderModerasi(list);
     })
     .catch(err => {
-      document.getElementById('listModerasi').innerHTML =
-        '<i>Gagal memuat data moderasi: ' + err.message + '</i>';
+      document.getElementById('listModerasi').innerHTML = '<i>Gagal memuat data moderasi: ' + err.message + '</i>';
     });
 }
 
 function renderModerasi(data){
   if(data.length === 0){
-    document.getElementById('listModerasi').innerHTML =
-      '<div style="font-size:16px;color:#666;">Riwayat moderasi tidak ditemukan.</i>';
+    document.getElementById('listModerasi').innerHTML = '<div style="font-size:16px;color:#666;">Riwayat moderasi tidak ditemukan.</div>';
     return;
   }
-
   let html = '';
-  data.forEach(d=>{
+  data.forEach((d, idx) => {
+    const kode = d.kodeModerasi || 'MD';
+    const infoMod = daftarJenisModerasi.find(x => x.kode === kode);
+    const namaMod = infoMod ? infoMod.nama : (d.keterangan || '-');
+    const tglTeks = (d.tglAwal && d.tglAkhir)
+      ? `${formatTanggalPendek(d.tglAwal)} - ${formatTanggalPendek(d.tglAkhir)}`
+      : (d.tanggal || '-');
+    const jenisP = (d.jenisPresensi || 'SEMUA').toUpperCase() === 'SEMUA' ? 'SEMUANYA' : (d.jenisPresensi || '').toUpperCase();
+    const statusRaw = (d.status === 'Menunggu' || !d.status) ? 'DIPROSES' : d.status.toUpperCase();
+    const statusCls = statusRaw === 'DISETUJUI' ? 'disetujui' : (statusRaw === 'DITOLAK' ? 'ditolak' : '');
+    const adaBerkas = d.fileData ? `<span class="material-icons">attach_file</span>` : '';
+
     html += `
-      <div class="moderasi-item">
-        <div>
-          <div class="moderasi-tgl">${d.tanggal}</div>
-          <div class="moderasi-ket">${d.keterangan}</div>
+      <div class="mod-card-new" onclick="bukaDetailModerasi(${idx})">
+        <div class="mod-card-badge">${kode}</div>
+        <div class="mod-card-mid">
+          <div class="mod-card-title">${namaMod.length > 28 ? namaMod.substring(0, 28) + '...' : namaMod}</div>
+          <div class="mod-card-date">${tglTeks} ${adaBerkas}</div>
         </div>
-        <div class="status-disetujui">${d.status}</div>
+        <div class="mod-card-right">
+          <div class="mod-card-jenis">${jenisP}</div>
+          <div class="mod-status-pill ${statusCls}">${statusRaw}</div>
+        </div>
       </div>
     `;
   });
-
   document.getElementById('listModerasi').innerHTML = html;
 }
 
-// Tampilkan form saat tombol + ditekan
-document.getElementById('btnTambahModerasi').addEventListener('click',()=>{
-  const overlay = document.getElementById('overlayModerasi');
-  overlay.classList.remove('hidden');
-  overlay.classList.add('overlayVisible');
-});
+function bukaDetailModerasi(idx) {
+  const key = document.getElementById('modTanggal').value;
+  const d = (cacheModerasi[key] || [])[idx];
+  if (!d) return;
+  currentDetailMod = d;
 
-// Tutup form
-function tutupFormModerasi(){
-  const overlay = document.getElementById('overlayModerasi');
-  overlay.classList.add('hidden');
-  overlay.classList.remove('overlayVisible');
-  // Reset form
-  document.getElementById('tglAwal').value='';
-  document.getElementById('tglAkhir').value='';
-  document.getElementById('ketModerasi').value='';
-  document.getElementById('fileSurat').value='';
-  document.getElementById('statusModerasi').style.display = 'none';
+  const kode = d.kodeModerasi || 'MD';
+  const infoMod = daftarJenisModerasi.find(x => x.kode === kode);
+  const jenisP = (d.jenisPresensi || 'SEMUA').toUpperCase() === 'SEMUA' ? 'SEMUANYA' : (d.jenisPresensi || '').toUpperCase();
+  const statusRaw = (d.status === 'Menunggu' || !d.status) ? 'DIPROSES' : d.status.toUpperCase();
+  const pill = document.getElementById('dmStatusPill');
+  pill.className = 'mod-status-pill ' + (statusRaw === 'DISETUJUI' ? 'disetujui' : (statusRaw === 'DITOLAK' ? 'ditolak' : ''));
+
+  document.getElementById('dmJenisPresensi').innerText = jenisP;
+  document.getElementById('dmKode').innerText = kode;
+  document.getElementById('dmNamaModerasi').innerText = infoMod ? infoMod.nama : kode;
+  document.getElementById('dmKeterangan').innerText = d.keterangan || '-';
+  document.getElementById('dmStatusText').innerText = statusRaw;
+  document.getElementById('dmTanggal').innerText = (d.tglAwal && d.tglAkhir)
+    ? `${formatTanggalPendek(d.tglAwal)} - ${formatTanggalPendek(d.tglAkhir)}`
+    : (d.tanggal || '-');
+
+  if (d.createdAt) {
+    const dt = new Date(d.createdAt);
+    const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const jam = String(dt.getHours()).padStart(2,'0') + '.' + String(dt.getMinutes()).padStart(2,'0');
+    document.getElementById('dmUpdated').innerText = `${dt.getDate()} ${bln[dt.getMonth()]} ${dt.getFullYear()} ${jam}`;
+  } else {
+    document.getElementById('dmUpdated').innerText = '-';
+  }
+
+  document.getElementById('dmBerkasItem').style.display = d.fileData ? 'flex' : 'none';
+  document.getElementById('detailModerasiPage').classList.remove('hidden');
 }
 
+function tutupDetailModerasi() {
+  document.getElementById('detailModerasiPage').classList.add('hidden');
+  currentDetailMod = null;
+}
 
-// Kirim moderasi ke Apps Script
+function lihatBerkasModerasi() {
+  if (!currentDetailMod || !currentDetailMod.fileData) return;
+  const win = window.open();
+  win.document.write(`<iframe src="${currentDetailMod.fileData}" frameborder="0" style="border:0;width:100%;height:100%;" allowfullscreen></iframe>`);
+}
+
+function hapusModerasiSaatIni() {
+  if (!currentDetailMod) return;
+  if (!confirm('Hapus pengajuan moderasi ini?')) return;
+  db.ref(`moderasi/${user.nisn}/${currentDetailMod.bulanKey}/${currentDetailMod.id}`).remove()
+    .then(() => {
+      delete cacheModerasi[currentDetailMod.bulanKey];
+      delete cachePresensi[currentDetailMod.bulanKey];
+      tutupDetailModerasi();
+      loadRiwayatModerasi();
+      tampilToast('Moderasi berhasil dihapus');
+    })
+    .catch(err => alert('Gagal menghapus: ' + err.message));
+}
+
+let formMod = {
+  jenisPresensi: '',
+  kodeModerasi: '',
+  labelModerasi: '',
+  wajibBerkas: false,
+  tglAwal: '',
+  tglAkhir: ''
+};
+let fpRentang = null;
+
+const daftarJenisModerasi = [
+  { kode: 'BD', nama: 'Bintek/Diklat', wajibBerkas: true },
+  { kode: 'CD', nama: 'Cuti Sakit', wajibBerkas: true },
+  { kode: 'CP', nama: 'Cuti Alasan Penting', wajibBerkas: true },
+  { kode: 'DD', nama: 'Dinas Dalam', wajibBerkas: true },
+  { kode: 'DL', nama: 'Dinas Luar Daerah', wajibBerkas: true },
+  { kode: 'L2', nama: 'Masuk kerja terlambat atau pulang kerja sebelum waktu antara 1 sd 15 menit, tapi lupa presensi', wajibBerkas: false },
+  { kode: 'L3', nama: 'Masuk kerja terlambat atau pulang kerja sebelum waktu antara 16 sd 30 menit, tapi lupa presensi', wajibBerkas: false },
+  { kode: 'L4', nama: 'Masuk kerja terlambat atau pulang kerja sebelum waktu antara 31 sd 60 menit, tapi lupa presensi', wajibBerkas: false },
+  { kode: 'L5', nama: 'Masuk kerja terlambat atau pulang kerja sebelum waktu lebih dari 60 menit, tapi lupa presensi', wajibBerkas: false }
+];
+
+// Buka halaman Buat Moderasi saat tombol + ditekan
+document.getElementById('btnTambahModerasi').addEventListener('click', () => {
+  document.getElementById('buatModerasiPage').classList.remove('hidden');
+  if(!fpRentang){
+    fpRentang = flatpickr('#inputRentangTanggal', {
+      mode: 'range',
+      dateFormat: 'Y-m-d',
+      disableMobile: true,
+      clickOpens: false,
+      onChange: function(selectedDates, dateStr){
+        if(selectedDates.length === 2){
+          const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+          formMod.tglAwal = fmt(selectedDates[0]);
+          formMod.tglAkhir = fmt(selectedDates[1]);
+          const el = document.getElementById('txtRentangTanggal');
+          el.innerText = `${formMod.tglAwal} s.d. ${formMod.tglAkhir}`;
+          el.classList.remove('placeholder');
+        }
+      }
+    });
+  }
+});
+
+function tutupFormModerasi(){
+  document.getElementById('buatModerasiPage').classList.add('hidden');
+  formMod = { jenisPresensi: '', kodeModerasi: '', labelModerasi: '', wajibBerkas: false, tglAwal: '', tglAkhir: '' };
+  document.getElementById('txtJenisPresensi').innerText = 'Pilih jenis presensi';
+  document.getElementById('txtJenisPresensi').classList.add('placeholder');
+  document.getElementById('txtJenisModerasi').innerText = 'Pilih jenis presensi terlebih dahulu';
+  document.getElementById('txtJenisModerasi').classList.add('placeholder');
+  document.getElementById('boxJenisModerasi').classList.add('disabled');
+  document.getElementById('txtRentangTanggal').innerText = 'Pilih jenis moderasi terlebih dahulu';
+  document.getElementById('txtRentangTanggal').classList.add('placeholder');
+  document.getElementById('boxRentangTanggal').classList.add('disabled');
+  document.getElementById('groupUploadBerkas').classList.add('hidden');
+  document.getElementById('fileSurat').value = '';
+  document.getElementById('namaFileSurat').innerText = '';
+  document.getElementById('ketModerasi').value = '';
+  document.getElementById('statusModerasi').style.display = 'none';
+  if(fpRentang) fpRentang.clear();
+}
+
+function bukaSheet(id){ document.getElementById(id).classList.remove('hidden'); }
+function tutupSheet(id){ document.getElementById(id).classList.add('hidden'); }
+
+function pilihJenisPresensi(val){
+  formMod.jenisPresensi = val;
+  const el = document.getElementById('txtJenisPresensi');
+  el.innerText = val;
+  el.classList.remove('placeholder');
+  document.getElementById('boxJenisModerasi').classList.remove('disabled');
+  if(!formMod.kodeModerasi){
+    document.getElementById('txtJenisModerasi').innerText = 'Pilih jenis moderasi';
+  }
+  tutupSheet('sheetJenisPresensi');
+}
+
+function bukaSheetJenisModerasi(){
+  if(!formMod.jenisPresensi) return;
+  let html = '';
+  daftarJenisModerasi.forEach(item => {
+    html += `
+      <div class="bs-item" onclick="pilihJenisModerasi('${item.kode}')">
+        <div class="bs-badge">${item.kode}</div>
+        <div>
+          <div class="bs-text-title">${item.nama}</div>
+          ${item.wajibBerkas ? '<div class="bs-text-sub">Wajib melampirkan berkas</div>' : ''}
+        </div>
+      </div>`;
+  });
+  document.getElementById('listJenisModerasi').innerHTML = html;
+  bukaSheet('sheetJenisModerasi');
+}
+
+function pilihJenisModerasi(kode){
+  const item = daftarJenisModerasi.find(x => x.kode === kode);
+  if(!item) return;
+  formMod.kodeModerasi = item.kode;
+  formMod.labelModerasi = `${item.kode} - ${item.nama}`;
+  formMod.wajibBerkas = item.wajibBerkas;
+
+  const el = document.getElementById('txtJenisModerasi');
+  el.innerText = formMod.labelModerasi.length > 35 ? formMod.labelModerasi.substring(0, 35) + '...' : formMod.labelModerasi;
+  el.classList.remove('placeholder');
+
+  document.getElementById('boxRentangTanggal').classList.remove('disabled');
+  if(!formMod.tglAwal){
+    document.getElementById('txtRentangTanggal').innerText = 'Pilih rentang tanggal';
+  }
+
+  if(item.wajibBerkas){
+    document.getElementById('groupUploadBerkas').classList.remove('hidden');
+  } else {
+    document.getElementById('groupUploadBerkas').classList.add('hidden');
+  }
+  tutupSheet('sheetJenisModerasi');
+}
+
+function bukaPickerRentang(){
+  if(!formMod.kodeModerasi) return;
+  if(fpRentang) fpRentang.open();
+}
+
+function updateNamaFileSurat(input){
+  const el = document.getElementById('namaFileSurat');
+  el.innerText = input.files[0] ? '📎 ' + input.files[0].name : '';
+}
+
 function kirimModerasi(){
   const statusDiv = document.getElementById('statusModerasi');
-  const btnKirim = document.querySelector('#overlayModerasi button');
-  const tglAwal = document.getElementById('tglAwal').value;
-  const tglAkhir = document.getElementById('tglAkhir').value;
-  const keterangan = document.getElementById('ketModerasi').value;
-
-  if(!tglAwal || !tglAkhir){
-    statusDiv.style.display = 'block';
-    statusDiv.style.color = 'red';
-    statusDiv.innerText = 'Tanggal awal dan akhir wajib diisi';
-    return;
-  }
-
-  if(new Date(tglAkhir) < new Date(tglAwal)){
-    statusDiv.style.display = 'block';
-    statusDiv.style.color = 'red';
-    statusDiv.innerText = 'Tanggal akhir tidak boleh sebelum tanggal awal';
-    return;
-  }
-
-  if(!keterangan){
-    statusDiv.style.display = 'block';
-    statusDiv.style.color = 'red';
-    statusDiv.innerText = 'Pilih keterangan terlebih dahulu';
-    return;
-  }
-
+  const btn = document.getElementById('btnSimpanModerasi');
+  const ketText = document.getElementById('ketModerasi').value.trim();
   const file = document.getElementById('fileSurat').files[0];
 
-  if(!file){
+  const showError = (msg) => {
     statusDiv.style.display = 'block';
     statusDiv.style.color = 'red';
-    statusDiv.innerText = 'Surat izin wajib dilampirkan';
-    return;
-  }
+    statusDiv.innerText = msg;
+  };
+
+  if(!formMod.jenisPresensi) return showError('Pilih jenis presensi terlebih dahulu');
+  if(!formMod.kodeModerasi) return showError('Pilih jenis moderasi terlebih dahulu');
+  if(formMod.wajibBerkas && !file) return showError('Berkas wajib dilampirkan untuk ' + formMod.kodeModerasi);
+  if(!formMod.tglAwal || !formMod.tglAkhir) return showError('Pilih rentang tanggal terlebih dahulu');
+  if(!ketText) return showError('Keterangan wajib diisi');
 
   statusDiv.style.display = 'block';
   statusDiv.style.color = '#555';
-  statusDiv.innerText = 'Mengirim data ke Firebase...';
-  btnKirim.disabled = true;
-  btnKirim.innerText = 'Mengirim...';
+  statusDiv.innerText = 'Menyimpan ke Firebase...';
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
 
-  const reader = new FileReader();
-  reader.onload = function(e){
-    const fileBase64 = e.target.result; // Berisi data URL lengkap
-    const bulanKey = tglAwal.substring(0, 7); // Ambil "YYYY-MM" dari tglAwal
+  const simpanKeDb = (fileName, fileData) => {
+    const bulanKey = formMod.tglAwal.substring(0, 7);
+    const fmt = (s) => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
+    const teksTanggal = formMod.tglAwal === formMod.tglAkhir ? fmt(formMod.tglAwal) : `${fmt(formMod.tglAwal)} - ${fmt(formMod.tglAkhir)}`;
 
-    // Format tampilan tanggal agar rapi
-    const formatTgl = (tglStr) => {
-      const [y, m, d] = tglStr.split('-');
-      return `${d}/${m}/${y}`;
-    };
-    const teksTanggal = (tglAwal === tglAkhir)
-      ? formatTgl(tglAwal)
-      : `${formatTgl(tglAwal)} - ${formatTgl(tglAkhir)}`;
-
-    // Simpan ke Firebase dengan ID otomatis (push)
     db.ref(`moderasi/${user.nisn}/${bulanKey}`).push({
       nama: user.nama,
-      tglAwal: tglAwal,
-      tglAkhir: tglAkhir,
+      jenisPresensi: formMod.jenisPresensi,
+      kodeModerasi: formMod.kodeModerasi,
+      tglAwal: formMod.tglAwal,
+      tglAkhir: formMod.tglAkhir,
       tanggal: teksTanggal,
-      keterangan: keterangan,
-      status: 'Menunggu', // Status awal sebelum disetujui admin
-      fileName: file.name,
-      fileData: fileBase64,
+      keterangan: `${formMod.kodeModerasi} (${formMod.jenisPresensi}) - ${ketText}`,
+      status: 'Menunggu',
+      fileName: fileName || '',
+      fileData: fileData || '',
       createdAt: new Date().toISOString()
     })
     .then(() => {
-      btnKirim.disabled = false;
-      btnKirim.innerText = 'Kirim';
-      statusDiv.style.color = 'green';
-      statusDiv.innerText = '✅ Moderasi berhasil dikirim';
-
-      // Hapus cache bulan tersebut agar data terbaru langsung muncul
+      btn.disabled = false;
+      btn.innerText = 'Simpan';
       delete cacheModerasi[bulanKey];
-      delete cachePresensi[bulanKey]; // <-- Tambahkan di sini
-      const valFilter = document.getElementById('modTanggal').value;
-      if(valFilter === bulanKey){
-        loadRiwayatModerasi();
-      }
-
-      setTimeout(() => {
-        tutupFormModerasi();
-        statusDiv.style.display = 'none';
-      }, 1500);
+      delete cachePresensi[bulanKey];
+      tutupFormModerasi();
+      if(document.getElementById('modTanggal').value === bulanKey) loadRiwayatModerasi();
+      tampilToast('Moderasi berhasil dibuat');
     })
     .catch(err => {
-      btnKirim.disabled = false;
-      btnKirim.innerText = 'Kirim';
-      statusDiv.style.color = 'red';
-      statusDiv.innerText = '❌ Gagal mengirim: ' + err.message;
+      btn.disabled = false;
+      btn.innerText = 'Simpan';
+      showError('❌ Gagal menyimpan: ' + err.message);
     });
   };
-  reader.readAsDataURL(file);
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = (e) => simpanKeDb(file.name, e.target.result);
+    reader.readAsDataURL(file);
+  } else {
+    simpanKeDb('', '');
+  }
 }
 
 function loadPresensi(){
@@ -1828,16 +2594,34 @@ function loadPresensiBulanan(){
     const dataModerasiRaw = snapModerasi.exists() ? snapModerasi.val() : {};
 
     // Petakan rentang tanggal moderasi ke masing-masing tanggal "YYYY-MM-DD"
+    // Simpan terpisah untuk kode masuk & pulang
     const mapModerasi = {};
     Object.values(dataModerasiRaw).forEach(mod => {
       if(!mod.tglAwal || !mod.tglAkhir) return;
+      const kode = mod.kodeModerasi || 'MD';
+      const jenis = (mod.jenisPresensi || 'Semua').toLowerCase(); // 'masuk', 'pulang', atau 'semua'
+
       let curr = new Date(mod.tglAwal + 'T00:00:00');
       const end = new Date(mod.tglAkhir + 'T00:00:00');
       while(curr <= end){
         const y = curr.getFullYear();
         const m = String(curr.getMonth() + 1).padStart(2, '0');
         const d = String(curr.getDate()).padStart(2, '0');
-        mapModerasi[`${y}-${m}-${d}`] = mod.keterangan || 'Izin';
+        const tglKey = `${y}-${m}-${d}`;
+
+        if(!mapModerasi[tglKey]){
+          mapModerasi[tglKey] = { masuk: null, pulang: null };
+        }
+
+        if(jenis === 'semua' || jenis === 'semuanya'){
+          mapModerasi[tglKey].masuk = kode;
+          mapModerasi[tglKey].pulang = kode;
+        } else if(jenis === 'masuk'){
+          mapModerasi[tglKey].masuk = kode;
+        } else if(jenis === 'pulang'){
+          mapModerasi[tglKey].pulang = kode;
+        }
+
         curr.setDate(curr.getDate() + 1);
       }
     });
@@ -1861,7 +2645,7 @@ function loadPresensiBulanan(){
       const tglKey = `${tahun}-${mStr}-${dStr}`;
 
       const itemPres = dataPresensi[tglKey];
-      const ketMod = mapModerasi[tglKey];
+      const modHari = mapModerasi[tglKey]; // { masuk: 'DD'|null, pulang: 'DD'|null }
       const isMinggu = tglObj.getDay() === 0;
       const isFuture = tglObj > today;
 
@@ -1878,47 +2662,66 @@ function loadPresensiBulanan(){
         cardClass = 'libur';
         masukClass = 'val-merah';
         pulangClass = 'val-merah';
+      } else if(modHari){
+        // Ada moderasi pada tanggal ini (bisa berlaku juga untuk tanggal ke depan seperti DD/DL besok)
+        const jamM = itemPres ? (itemPres.jamMasuk || '') : '';
+        const jamP = itemPres ? (itemPres.jamPulang || '') : '';
+
+        // Kolom Masuk
+        if(modHari.masuk){
+          masuk = modHari.masuk;
+          masukClass = 'val-oranye';
+        } else if(jamM){
+          masuk = jamM.substring(0, 5);
+          masukClass = '';
+        } else {
+          masuk = isFuture ? '-' : 'M0';
+          masukClass = isFuture ? 'val-abu' : 'val-merah';
+        }
+
+        // Kolom Pulang
+        if(modHari.pulang){
+          pulang = modHari.pulang;
+          pulangClass = 'val-oranye';
+        } else if(jamP){
+          pulang = jamP.substring(0, 5);
+          pulangClass = '';
+        } else {
+          pulang = isFuture ? '-' : 'P0';
+          pulangClass = isFuture ? 'val-abu' : 'val-merah';
+        }
+
+        cardClass = 'sebagian';
       } else if(isFuture){
-        // Belum memasuki tanggal tersebut
+        // Belum memasuki tanggal tersebut dan tidak ada moderasi
         masuk = '-';
         pulang = '-';
         cardClass = 'kosong';
         masukClass = 'val-abu';
         pulangClass = 'val-abu';
-      } else if(ketMod){
-        // Ada pengajuan moderasi (Sakit / Izin)
-        masuk = ketMod;
-        pulang = ketMod;
-        cardClass = 'sebagian';
-        masukClass = 'val-oranye';
-        pulangClass = 'val-oranye';
       } else {
-        const jamM = itemPres ? (itemPres.jamMasuk || itemPres.jam || '') : '';
+        const jamM = itemPres ? (itemPres.jamMasuk || '') : '';
         const jamP = itemPres ? (itemPres.jamPulang || '') : '';
 
         if(!jamM && !jamP){
-          // Tidak absen masuk & pulang
           masuk = 'TK';
           pulang = 'TK';
-          cardClass = 'kosong-merah'; // pakai default border merah
+          cardClass = 'kosong-merah';
           masukClass = 'val-merah';
           pulangClass = 'val-merah';
         } else if(!jamM && jamP){
-          // Tidak absen masuk saja
           masuk = 'M0';
           pulang = jamP.substring(0, 5);
           cardClass = 'sebagian';
           masukClass = 'val-merah';
           pulangClass = '';
         } else if(jamM && !jamP){
-          // Tidak absen pulang saja
           masuk = jamM.substring(0, 5);
           pulang = 'P0';
           cardClass = 'sebagian';
           masukClass = '';
           pulangClass = 'val-merah';
         } else {
-          // Lengkap masuk & pulang
           masuk = jamM.substring(0, 5);
           pulang = jamP.substring(0, 5);
           cardClass = 'hadir';
@@ -2004,6 +2807,18 @@ function loadProfil(){
       }
     });
 
+  // Sinkronisasi email dari Firebase secara otomatis
+  db.ref(`guru_non_asn/${user.nisn}/email`).once('value')
+    .then(snap => {
+      if(snap.exists()){
+        const emailFb = snap.val();
+        user.email = emailFb;
+        localStorage.setItem('user', JSON.stringify(user));
+        document.getElementById('akunEmail').innerText = emailFb;
+        document.getElementById('profilSub').innerText = emailFb;
+      }
+    });
+
   renderJadwalPengingat();
   bukaSubProfil('profilMain');
 }
@@ -2062,35 +2877,63 @@ function updateHeaderAvatar(fotoUrl){
   }
 }
 
-function togglePwd(id){
+function togglePwd(id, iconEl){
   const el = document.getElementById(id);
-  el.type = el.type === 'password' ? 'text' : 'password';
+  if(el.type === 'password'){
+    el.type = 'text';
+    if(iconEl) iconEl.innerText = 'visibility';
+  } else {
+    el.type = 'password';
+    if(iconEl) iconEl.innerText = 'visibility_off';
+  }
 }
 
 function simpanKataSandi(){
   const lama = document.getElementById('pwdLama').value.trim();
   const baru = document.getElementById('pwdBaru').value.trim();
   const konf = document.getElementById('pwdKonfirmasi').value.trim();
+  const btn = document.getElementById('btnSimpanSandi');
 
-  if(!baru || !konf){
-    alert('Kata sandi baru wajib diisi');
+  if(!lama || !baru || !konf){
+    alert('Semua kolom kata sandi wajib diisi');
     return;
   }
   if(baru !== konf){
-    alert('Konfirmasi kata sandi tidak cocok');
+    alert('Konfirmasi kata sandi baru tidak cocok');
+    return;
+  }
+  if(baru.length < 4){
+    alert('Kata sandi baru minimal 4 karakter');
     return;
   }
 
-  // Simpan password baru ke Firebase
-  db.ref(`guru_non_asn/${user.nisn}/password`).set(baru)
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+
+  db.ref(`guru_non_asn/${user.nisn}/password`).once('value')
+    .then(snap => {
+      const passwordSaatIni = snap.exists() ? String(snap.val()) : '123456';
+
+      if(lama !== passwordSaatIni){
+        throw new Error('Kata sandi lama salah');
+      }
+
+      return db.ref(`guru_non_asn/${user.nisn}/password`).set(baru);
+    })
     .then(() => {
-      alert('✅ Kata sandi berhasil diperbarui');
+      btn.disabled = false;
+      btn.innerText = 'Simpan Perubahan';
+      alert('✅ Kata sandi berhasil diperbarui dan tersimpan di Firebase');
       document.getElementById('pwdLama').value = '';
       document.getElementById('pwdBaru').value = '';
       document.getElementById('pwdKonfirmasi').value = '';
       bukaSubProfil('profilMain');
     })
-    .catch(err => alert('Gagal menyimpan: ' + err.message));
+    .catch(err => {
+      btn.disabled = false;
+      btn.innerText = 'Simpan Perubahan';
+      alert('❌ ' + err.message);
+    });
 }
 
 function renderJadwalPengingat(){
@@ -2134,6 +2977,7 @@ function loadScanPresensi(){
   document.getElementById('scanPresensi').classList.remove('hidden');
 
   mulaiKamera();
+  cekStatusPresensiHariIni();
 }
 
 function mulaiKamera(){
@@ -2210,6 +3054,51 @@ function getJadwalPresensi(now) {
   };
 }
 
+function cekStatusPresensiHariIni() {
+  const btn = document.getElementById('btnAmbilFoto');
+  const statusScan = document.getElementById('statusScan');
+  const now = new Date();
+  const jadwal = getJadwalPresensi(now);
+
+  if (!jadwal.tipe) {
+    btn.disabled = true;
+    btn.style.background = '#9e9e9e';
+    btn.innerText = 'DI LUAR JAM PRESENSI';
+    statusScan.innerText = jadwal.pesan.replace(/\n/g, ' | ');
+    statusScan.style.color = '#e65100';
+    return;
+  }
+
+  const tahun = now.getFullYear();
+  const bulan = String(now.getMonth() + 1).padStart(2, '0');
+  const tgl = String(now.getDate()).padStart(2, '0');
+  const bulanKey = `${tahun}-${bulan}`;
+  const tanggalKey = `${tahun}-${bulan}-${tgl}`;
+
+  db.ref(`presensi/${user.nisn}/${bulanKey}/${tanggalKey}`).once('value')
+    .then(snapshot => {
+      const existing = snapshot.val() || {};
+
+      if (jadwal.tipe === 'masuk' && existing.jamMasuk) {
+        btn.disabled = true;
+        btn.style.background = '#4caf50';
+        btn.innerText = 'SUDAH PRESENSI MASUK';
+        statusScan.innerText = `✅ Anda sudah presensi Masuk hari ini pada jam ${existing.jamMasuk}.`;
+        statusScan.style.color = 'green';
+      } else if (jadwal.tipe === 'pulang' && existing.jamPulang) {
+        btn.disabled = true;
+        btn.style.background = '#4caf50';
+        btn.innerText = 'SUDAH PRESENSI PULANG';
+        statusScan.innerText = `✅ Anda sudah presensi Pulang hari ini pada jam ${existing.jamPulang}.`;
+        statusScan.style.color = 'green';
+      } else {
+        btn.disabled = false;
+        btn.style.background = '#0d6efd';
+        btn.innerText = 'AMBIL FOTO & PRESENSI';
+      }
+    });
+}
+
 function ambilFotoWajah() {
   const video = document.getElementById('videoWajah');
   const canvas = document.getElementById('canvasWajah');
@@ -2224,7 +3113,7 @@ function ambilFotoWajah() {
   const now = new Date();
   const jadwal = getJadwalPresensi(now);
 
-  // Cek apakah sekarang masuk jam presensi
+  // 1. Cek apakah sekarang masuk jam presensi
   if (!jadwal.tipe) {
     statusScan.innerText = '⚠️ ' + jadwal.pesan.replace(/\n/g, ' | ');
     statusScan.style.color = '#e65100';
@@ -2232,80 +3121,114 @@ function ambilFotoWajah() {
     return;
   }
 
-  // Ambil gambar dari video ke canvas (ukuran diperkecil agar hemat kuota Firebase)
-  const maxWidth = 320;
-  const scale = maxWidth / video.videoWidth;
-  canvas.width = maxWidth;
-  canvas.height = video.videoHeight * scale;
-
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-  // Ubah ke Base64 dengan kompresi 0.5
-  const fotoBase64 = canvas.toDataURL('image/jpeg', 0.5);
-
-  const tahun = now.getFullYear();
-  const bulan = String(now.getMonth() + 1).padStart(2, '0');
-  const tgl = String(now.getDate()).padStart(2, '0');
-  const tanggalKey = `${tahun}-${bulan}-${tgl}`;
-  const bulanKey = `${tahun}-${bulan}`;
-  const jamSekarang = now.toLocaleTimeString('id-ID', { hour12: false });
-  const hariSekarang = now.toLocaleDateString('id-ID', { weekday: 'long' });
+  // 2. Cek GPS dan batas jarak maksimal 50 meter
+  if (!navigator.geolocation) {
+    alert('GPS tidak didukung di browser ini.');
+    return;
+  }
 
   btn.disabled = true;
-  btn.innerText = 'Menyimpan...';
-  statusScan.innerText = `Menyimpan ${jadwal.pesan} ke Firebase...`;
+  btn.innerText = 'Memeriksa lokasi...';
+  statusScan.innerText = 'Memeriksa jarak Anda ke sekolah...';
   statusScan.style.color = '#1976d2';
 
-  const pathPresensi = `presensi/${user.nisn}/${bulanKey}/${tanggalKey}`;
-  const refHariIni = db.ref(pathPresensi);
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const jarakMeter = hitungJarakMeter(lat, lng, SEKOLAH_LAT, SEKOLAH_LNG);
+      const jarakBulat = Math.round(jarakMeter);
 
-  refHariIni.once('value')
-    .then(snapshot => {
-      const existing = snapshot.val() || {};
-
-      // Cegah absen ganda di sesi yang sama
-      if (jadwal.tipe === 'masuk' && existing.jamMasuk) {
-        throw new Error(`Anda sudah absen Masuk hari ini pada jam ${existing.jamMasuk}`);
-      }
-      if (jadwal.tipe === 'pulang' && existing.jamPulang) {
-        throw new Error(`Anda sudah absen Pulang hari ini pada jam ${existing.jamPulang}`);
-      }
-
-      const dataUpdate = {
-        nama: user.nama,
-        hari: hariSekarang,
-        tanggal: `${tgl}/${bulan}/${tahun}`,
-        status: 'Hadir'
-      };
-
-      if (jadwal.tipe === 'masuk') {
-        dataUpdate.jamMasuk = jamSekarang;
-        dataUpdate.fotoMasuk = fotoBase64;
-      } else {
-        dataUpdate.jamPulang = jamSekarang;
-        dataUpdate.fotoPulang = fotoBase64;
+      if (jarakMeter > 50) {
+        btn.disabled = false;
+        btn.innerText = 'AMBIL FOTO & PRESENSI';
+        statusScan.innerText = `⚠️ Jarak Anda ${jarakBulat} m. Maksimal 50 m dari sekolah.`;
+        statusScan.style.color = 'red';
+        alert(`Anda berada di luar jangkauan presensi!\nJarak saat ini: ${jarakBulat} meter.\nMaksimal jarak: 50 meter dari SMP Negeri 12 Pekalongan.`);
+        return;
       }
 
-      // Gunakan update() agar data jamMasuk tidak hilang saat absen Pulang
-      return refHariIni.update(dataUpdate);
-    })
-    .then(() => {
+      // 3. Jika jarak <= 50 m, lanjut ambil foto & simpan ke Firebase
+      const maxWidth = 320;
+      const scale = maxWidth / video.videoWidth;
+      canvas.width = maxWidth;
+      canvas.height = video.videoHeight * scale;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const fotoBase64 = canvas.toDataURL('image/jpeg', 0.5);
+
+      const tahun = now.getFullYear();
+      const bulan = String(now.getMonth() + 1).padStart(2, '0');
+      const tgl = String(now.getDate()).padStart(2, '0');
+      const tanggalKey = `${tahun}-${bulan}-${tgl}`;
+      const bulanKey = `${tahun}-${bulan}`;
+      const jamSekarang = now.toLocaleTimeString('id-ID', { hour12: false });
+      const hariSekarang = now.toLocaleDateString('id-ID', { weekday: 'long' });
+
+      btn.innerText = 'Menyimpan...';
+      statusScan.innerText = `Menyimpan ${jadwal.pesan} ke Firebase...`;
+      statusScan.style.color = '#1976d2';
+
+      const pathPresensi = `presensi/${user.nisn}/${bulanKey}/${tanggalKey}`;
+      const refHariIni = db.ref(pathPresensi);
+
+      refHariIni.once('value')
+        .then(snapshot => {
+          const existing = snapshot.val() || {};
+
+          if (jadwal.tipe === 'masuk' && existing.jamMasuk) {
+            throw new Error(`Anda sudah absen Masuk hari ini pada jam ${existing.jamMasuk}`);
+          }
+          if (jadwal.tipe === 'pulang' && existing.jamPulang) {
+            throw new Error(`Anda sudah absen Pulang hari ini pada jam ${existing.jamPulang}`);
+          }
+
+          const dataUpdate = {
+            nama: user.nama,
+            hari: hariSekarang,
+            tanggal: `${tgl}/${bulan}/${tahun}`,
+            status: 'Hadir',
+            jarak: `${jarakBulat} m`
+          };
+
+          if (jadwal.tipe === 'masuk') {
+            dataUpdate.jamMasuk = jamSekarang;
+            dataUpdate.fotoMasuk = fotoBase64;
+          } else {
+            dataUpdate.jamPulang = jamSekarang;
+            dataUpdate.fotoPulang = fotoBase64;
+          }
+
+          return refHariIni.update(dataUpdate);
+        })
+        .then(() => {
+          btn.disabled = true;
+          btn.style.background = '#4caf50';
+          btn.innerText = jadwal.tipe === 'masuk' ? 'SUDAH PRESENSI MASUK' : 'SUDAH PRESENSI PULANG';
+          statusScan.innerText = `✅ ${jadwal.pesan} berhasil pada jam ${jamSekarang} (${jarakBulat} m)`;
+          statusScan.style.color = 'green';
+
+          cacheBeranda = null;
+          delete cachePresensi[bulanKey];
+        })
+        .catch(err => {
+          btn.disabled = false;
+          btn.innerText = 'AMBIL FOTO & PRESENSI';
+          statusScan.innerText = '⚠️ ' + err.message;
+          statusScan.style.color = 'red';
+        });
+    },
+    err => {
       btn.disabled = false;
       btn.innerText = 'AMBIL FOTO & PRESENSI';
-      statusScan.innerText = `✅ ${jadwal.pesan} berhasil pada jam ${jamSekarang}`;
-      statusScan.style.color = 'green';
-
-      // Kosongkan cache agar Beranda & Laporan langsung memuat data terbaru
-      cacheBeranda = null;
-      delete cachePresensi[bulanKey];
-    })
-    .catch(err => {
-      btn.disabled = false;
-      btn.innerText = 'AMBIL FOTO & PRESENSI';
-      statusScan.innerText = '⚠️ ' + err.message;
+      statusScan.innerText = '⚠️ Gagal mendapatkan lokasi GPS. Pastikan GPS aktif dan izinkan akses lokasi.';
       statusScan.style.color = 'red';
-    });
+      alert('Gagal mendapatkan lokasi GPS. Pastikan GPS aktif dan izin lokasi diberikan.');
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
 }
 
 function loadLastPage(){
@@ -2319,7 +3242,7 @@ function loadLastPage(){
       loadPresensi();
       break;
     case 'menuProfil':
-      loadQR();
+      loadProfil();
       break;
     default:
       loadBeranda();
@@ -2358,6 +3281,7 @@ function logout(){
 
   // bersihkan input
   document.getElementById('nisn').value = '';
+  document.getElementById('loginPassword').value = '';
 
   // 🔁 RESET TOMBOL LOGIN
   const btn = document.getElementById('btnMasuk');
@@ -2397,7 +3321,7 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('app').classList.remove('hidden');
 
     document.getElementById('nama').innerText = user.nama;
-    document.getElementById('nisnView').innerText = user.nisn;
+    document.getElementById('nisnView').innerText = 'NIK ' + user.nisn;
     updateHeaderAvatar(user.fotoProfil);
 
     loadLastPage();
@@ -2513,11 +3437,87 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </script>
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js')
-    .then(() => console.log('SW aktif'))
-    .catch(err => console.log('SW gagal', err));
-}
+(function initPWA() {
+  // 1. Daftarkan Service Worker & muat ulang otomatis jika ada update versi baru
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            window.location.reload();
+          }
+        });
+      });
+    }).catch((err) => console.warn('Service Worker gagal terdaftar:', err));
+  }
+
+  const banner = document.getElementById('pwa-install-banner');
+  const installBtn = document.getElementById('pwa-install-btn');
+  const dismissBtn = document.getElementById('pwa-dismiss-btn');
+  const descEl = document.getElementById('pwa-install-desc');
+  if (!banner) return;
+
+  // Jangan tampilkan banner jika aplikasi sudah dibuka dari Home Screen (sudah terinstal)
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) return;
+
+  // Jeda 12 jam jika pengguna menekan tombol "Nanti"
+  const DISMISS_KEY = 'pwa_banner_dismissed_at';
+  const TWELVE_HOURS = 12 * 60 * 60 * 1000;
+  const dismissedAt = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+  if (Date.now() - dismissedAt < TWELVE_HOURS) return;
+
+  let deferredPrompt = null;
+
+  // 2. Tangani prompt instalasi otomatis (Android / Chrome / Edge)
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    banner.classList.remove('hidden');
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          banner.classList.add('hidden');
+        }
+        deferredPrompt = null;
+      } else {
+        alert('Untuk menginstal: buka menu browser (ikon titik tiga / Bagikan) lalu pilih "Tambahkan ke Layar Utama" atau "Install Aplikasi".');
+      }
+    });
+  }
+
+  // 3. Tombol "Nanti" untuk menyembunyikan banner selama 12 jam
+  if (dismissBtn) {
+    dismissBtn.addEventListener('click', () => {
+      banner.classList.add('hidden');
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    });
+  }
+
+  // 4. Sembunyikan banner otomatis setelah berhasil diinstal
+  window.addEventListener('appinstalled', () => {
+    banner.classList.add('hidden');
+    deferredPrompt = null;
+  });
+
+  // 5. Panduan khusus pengguna iPhone/iPad (Safari tidak mendukung beforeinstallprompt)
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const isSafari = /safari/i.test(window.navigator.userAgent) && !/crios|fxios/i.test(window.navigator.userAgent);
+  if (isIos && isSafari) {
+    if (descEl) {
+      descEl.innerHTML = 'Ketuk tombol <strong>Bagikan (Share)</strong> di bawah, lalu pilih <strong>"Tambahkan ke Layar Utama"</strong>.';
+    }
+    if (installBtn) installBtn.style.display = 'none';
+    banner.classList.remove('hidden');
+  }
+})();
 </script>
 </body>
 </html>
