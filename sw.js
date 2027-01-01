@@ -1,4 +1,4 @@
-const CACHE_NAME = 'presensi-v3';
+const CACHE_NAME = 'presensi-v4';
 
 const urlsToCache = [
   './manifest.json',
@@ -6,8 +6,9 @@ const urlsToCache = [
   './icon-512.png'
 ];
 
-// 🔥 INSTALL → simpan cache awal
+// INSTALL -> simpan cache awal & langsung aktifkan worker baru
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
@@ -16,7 +17,7 @@ self.addEventListener('install', event => {
   );
 });
 
-// 🔄 ACTIVATE → hapus cache lama
+// ACTIVATE -> hapus cache lama & langsung ambil alih halaman
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => {
@@ -24,11 +25,11 @@ self.addEventListener('activate', event => {
         keys.filter(key => key !== CACHE_NAME)
             .map(key => caches.delete(key))
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
-// 🌐 FETCH → ambil dari cache dulu, baru internet
+// FETCH -> ambil dari cache dulu, baru internet
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
