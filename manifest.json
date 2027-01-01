@@ -1,20 +1,24 @@
 {
   "name": "SMP Negeri 12 Pekalongan",
-  "short_name": "Scan Presensi",
-  "start_url": "https://script.google.com/macros/s/AKfycbxez3rsWMD0r29IRbwydlo8HFcCxmWV5QZCZMUAbHwYaKGgg8TJ1X65UeCvKCpw7Zmw/exec",
+  "short_name": "Presensi",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f5f5",
-  "theme_color": "#1976d2",
+  "orientation": "portrait",
+  "background_color": "#172554",
+  "theme_color": "#172554",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
