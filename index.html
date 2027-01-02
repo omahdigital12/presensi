@@ -3076,20 +3076,23 @@ function loadPresensiBulanan(){
     </div>
   `;
 
-  // Ambil data presensi & moderasi bulan tersebut secara bersamaan
+  // Ambil data presensi, moderasi, dan hari libur secara bersamaan
   Promise.all([
     db.ref(`presensi/${user.nisn}/${key}`).once('value'),
-    db.ref(`moderasi/${user.nisn}/${key}`).once('value')
+    db.ref(`moderasi/${user.nisn}/${key}`).once('value'),
+    db.ref('pengaturan/hari_libur').once('value')
   ])
-  .then(([snapPresensi, snapModerasi]) => {
+  .then(([snapPresensi, snapModerasi, snapLibur]) => {
     const dataPresensi = snapPresensi.exists() ? snapPresensi.val() : {};
     const dataModerasiRaw = snapModerasi.exists() ? snapModerasi.val() : {};
+    const dataLibur = snapLibur.exists() ? snapLibur.val() : {};
 
     // Petakan rentang tanggal moderasi ke masing-masing tanggal "YYYY-MM-DD"
     // Simpan terpisah untuk kode masuk & pulang
     const mapModerasi = {};
     Object.values(dataModerasiRaw).forEach(mod => {
       if(!mod.tglAwal || !mod.tglAkhir) return;
+      if((mod.status || '').toLowerCase() === 'ditolak') return;
       const kode = mod.kodeModerasi || 'MD';
       const jenis = (mod.jenisPresensi || 'Semua').toLowerCase(); // 'masuk', 'pulang', atau 'semua'
 
@@ -3139,6 +3142,7 @@ function loadPresensiBulanan(){
       const itemPres = dataPresensi[tglKey];
       const modHari = mapModerasi[tglKey]; // { masuk: 'DD'|null, pulang: 'DD'|null }
       const isMinggu = tglObj.getDay() === 0;
+      const isLibur = isMinggu || Boolean(dataLibur[tglKey]);
       const isFuture = tglObj > today;
 
       let masuk = '-';
@@ -3147,7 +3151,7 @@ function loadPresensiBulanan(){
       let masukClass = 'val-abu';
       let pulangClass = 'val-abu';
 
-      if(isMinggu){
+      if(isLibur){
         // Hari libur mingguan
         masuk = 'HL';
         pulang = 'HL';
@@ -4477,6 +4481,7 @@ function tampilkanRekapAdmin(mode) {
       const mapMod = {};
       Object.values(modBulan).forEach(mod => {
         if (!mod.tglAwal || !mod.tglAkhir) return;
+        if ((mod.status || '').toLowerCase() === 'ditolak') return;
         const kode = mod.kodeModerasi || 'MD';
         const jenis = (mod.jenisPresensi || 'Semua').toLowerCase();
         let curr = new Date(mod.tglAwal + 'T00:00:00');
