@@ -1404,6 +1404,112 @@
       cursor: pointer;
       text-decoration: none;
     }
+    /* ===== PANEL ADMIN ===== */
+    .admin-page {
+      min-height: 100vh;
+      background: #f3f4f6;
+      padding: 16px 16px 60px;
+      box-sizing: border-box;
+    }
+    .admin-header {
+      background: #172554;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .admin-tab-btn {
+      flex: 1;
+      height: 42px;
+      margin: 0 !important;
+      background: #e5e7eb;
+      color: #374151;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: #0b63ce;
+      color: #fff;
+    }
+    .admin-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .admin-card h4 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #111827;
+    }
+    .admin-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 0 0 10px !important;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .admin-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 12px;
+    }
+    /* KUNCI LEBAR KOLOM TABEL REKAP */
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed; /* Wajib agar lebar kolom seragam */
+      font-size: 10px;
+      background: #fff;
+    }
+    .rekap-table th, .rekap-table td {
+      border: 1px solid #333;
+      padding: 4px 2px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .rekap-table .col-no {
+      width: 28px;
+    }
+    .rekap-table .col-nama {
+      width: 160px;
+      text-align: left;
+      padding-left: 6px;
+      white-space: normal; /* Nama panjang turun ke baris bawah, bukan melebarkan kolom */
+    }
+    .rekap-table .col-tgl {
+      width: 30px; /* Lebar seragam untuk semua tanggal (tampilan layar) */
+    }
+
+    /* FORMAT CETAK LANDSCAPE */
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #fff !important; }
+      .no-print, #login, #lupaSandiPage, #app, #pwa-install-banner { display: none !important; }
+      .admin-page { padding: 0 !important; background: #fff !important; }
+      .admin-card { box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .rekap-table { font-size: 8px !important; }
+      .rekap-table th, .rekap-table td { padding: 3px 1px !important; }
+      .rekap-table .col-no { width: 22px !important; }
+      .rekap-table .col-nama { width: 130px !important; }
+      .rekap-table .col-tgl { width: auto !important; } /* Bagi rata otomatis untuk tanggal 1-31 di kertas */
+      #printHeaderTitle { display: block !important; text-align: center; margin-bottom: 8px; }
+    }
   </style>
 </head>
 
@@ -1427,9 +1533,8 @@
     <div class="lm-field">
       <span class="material-icons lm-icon">person_outline</span>
       <div class="lm-field-body">
-        <label for="nisn">Email/NIP/NIK</label>
-        <input type="text" id="nisn" placeholder="ketikkan NIK anda"
-               inputmode="numeric" pattern="[0-9]*" maxlength="16">
+        <label for="nisn">Email / NIK</label>
+        <input type="text" id="nisn" placeholder="ketikkan email atau NIK anda">
       </div>
     </div>
 
@@ -2037,12 +2142,84 @@
     </div>
   </div>
 </div>
+
+<!-- HALAMAN ADMIN -->
+<div id="adminPage" class="admin-page hidden">
+  <div class="admin-header no-print">
+    <div>
+      <div style="font-weight:bold; font-size:17px;">PANEL ADMIN</div>
+      <div style="font-size:12px; color:#bfdbfe;">ONTIME Spendulas - SMP Negeri 12 Pekalongan</div>
+    </div>
+    <button onclick="logoutAdmin()" style="width:auto; margin:0; padding:8px 14px; background:#ef4444; font-size:13px; border-radius:8px;">
+      Keluar
+    </button>
+  </div>
+
+  <div class="admin-tabs no-print">
+    <button id="tabBtnGuru" class="admin-tab-btn active" onclick="bukaTabAdmin('guru')">Data Guru</button>
+    <button id="tabBtnRekap" class="admin-tab-btn" onclick="bukaTabAdmin('rekap')">Rekap & Cetak</button>
+  </div>
+
+  <!-- TAB 1: KELOLA DATA GURU -->
+  <div id="adminTabGuru" class="no-print">
+    <div class="admin-card">
+      <h4>Tambah Guru Baru</h4>
+      <input type="text" id="admNamaGuru" class="admin-input" placeholder="Nama Lengkap Guru">
+      <input type="text" id="admNikGuru" class="admin-input" placeholder="NIK (16 digit)" inputmode="numeric" maxlength="16">
+      <input type="email" id="admEmailGuru" class="admin-input" placeholder="Email Guru">
+      <button onclick="tambahGuruAdmin()" style="margin-top:4px; background:#0b63ce; height:44px; font-weight:bold; border-radius:10px;">
+        Simpan Data Guru
+      </button>
+      <div style="font-size:11px; color:#6b7280; margin-top:6px;">
+        *Password default guru baru otomatis diset ke <b>123456</b>.
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h4>Daftar Guru Terdaftar</h4>
+      <div id="listGuruAdmin"><i>Memuat data guru...</i></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: REKAP & CETAK PRESENSI -->
+  <div id="adminTabRekap" class="hidden">
+    <div class="admin-card no-print">
+      <h4>Filter & Cetak Rekap Presensi</h4>
+      <label style="font-size:13px; color:#374151; display:block; margin-bottom:4px;">Pilih Bulan:</label>
+      <input type="month" id="admBulanRekap" class="admin-input">
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <button onclick="tampilkanRekapAdmin('masuk')" style="flex:1; min-width:130px; margin:0; background:#16a34a; font-size:13px; padding:10px;">
+          Presensi Masuk
+        </button>
+        <button onclick="tampilkanRekapAdmin('pulang')" style="flex:1; min-width:130px; margin:0; background:#ea580c; font-size:13px; padding:10px;">
+          Presensi Pulang
+        </button>
+      </div>
+
+      <button onclick="window.print()" style="margin-top:10px; background:#172554; height:42px; font-weight:bold; border-radius:10px; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <span class="material-icons" style="font-size:18px;">print</span> Cetak (Landscape)
+      </button>
+    </div>
+
+    <div class="admin-card">
+      <div id="printHeaderTitle" style="display:none;">
+        <h3 style="margin:0;" id="judulCetakAdmin">REKAP PRESENSI SMP NEGERI 12 PEKALONGAN</h3>
+        <div id="subJudulCetakAdmin" style="font-size:12px; margin-top:4px;"></div>
+      </div>
+      <div id="areaTabelRekap" class="admin-table-wrap">
+        <i>Pilih bulan dan klik salah satu tombol rekap di atas.</i>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Banner Instalasi Aplikasi (PWA) -->
 <div id="pwa-install-banner" class="pwa-banner hidden">
   <div class="pwa-banner-inner">
     <img src="./icon-192.png" alt="Logo Aplikasi" class="pwa-banner-logo">
     <div class="pwa-banner-content">
-      <h4 class="pwa-banner-title">Pasang Presensi SMPN 12</h4>
+      <h4 class="pwa-banner-title">Pasang ONTIME Spendulas</h4>
       <p id="pwa-install-desc" class="pwa-banner-desc">
         Instal aplikasi di layar utama untuk akses lebih cepat dan tampilan layar penuh.
       </p>
@@ -2081,17 +2258,32 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 function login(){
-  const nik = document.getElementById('nisn').value.trim();
+  const inputVal = document.getElementById('nisn').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
   const btn = document.getElementById('btnMasuk');
   const text = document.getElementById('btnText');
 
-  if(!nik){
-    alert('NIK wajib diisi');
+  if(!inputVal){
+    alert('Email atau NIK wajib diisi');
     return;
   }
   if(!password){
     alert('Password wajib diisi');
+    return;
+  }
+  // ===== CEK LOGIN ADMIN =====
+  if (inputVal.toLowerCase() === 'admin' && password === 'admin123') {
+    localStorage.setItem('isAdmin', 'true');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('adminPage').classList.remove('hidden');
+
+    // Set default bulan saat ini pada filter rekap
+    const now = new Date();
+    document.getElementById('admBulanRekap').value =
+      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+    muatDaftarGuruAdmin();
     return;
   }
 
@@ -2099,45 +2291,71 @@ function login(){
   btn.classList.add('loading-state');
   text.innerText = 'Memeriksa...';
 
-  db.ref(`guru_non_asn/${nik}`).once('value')
-    .then(snapshot => {
-      if(!snapshot.exists()){
-        throw new Error('NIK tidak terdaftar');
-      }
+  const prosesBerhasil = (nik, res) => {
+    const passwordAsli = res.password ? String(res.password) : '123456';
+    if(password !== passwordAsli){
+      throw new Error('Password salah');
+    }
 
-      const res = snapshot.val();
-      // Jika field password belum ada di Firebase, gunakan default "123456"
-      const passwordAsli = res.password ? String(res.password) : '123456';
+    user = {
+      nisn: nik,
+      nama: res.nama,
+      email: res.email || '',
+      fotoProfil: res.fotoProfil || ''
+    };
 
-      if(password !== passwordAsli){
-        throw new Error('Password salah');
-      }
+    localStorage.setItem('user', JSON.stringify(user));
 
-      // Login berhasil
-      user = {
-        nisn: nik,
-        nama: res.nama,
-        email: res.email || '',
-        fotoProfil: res.fotoProfil || ''
-      };
+    document.getElementById('nama').innerText = user.nama;
+    document.getElementById('nisnView').innerText = 'NIK ' + user.nisn;
+    updateHeaderAvatar(user.fotoProfil);
 
-      localStorage.setItem('user', JSON.stringify(user));
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
 
-      document.getElementById('nama').innerText = user.nama;
-      document.getElementById('nisnView').innerText = 'NIK ' + user.nisn;
-      updateHeaderAvatar(user.fotoProfil);
+    loadLastPage();
+  };
 
-      document.getElementById('login').classList.add('hidden');
-      document.getElementById('app').classList.remove('hidden');
+  const tanganiError = (err) => {
+    alert(err.message);
+    btn.disabled = false;
+    btn.classList.remove('loading-state');
+    text.innerText = 'Masuk';
+  };
 
-      loadLastPage();
-    })
-    .catch(err => {
-      alert(err.message);
-      btn.disabled = false;
-      btn.classList.remove('loading-state');
-      text.innerText = 'Masuk';
-    });
+  // Cek apakah yang diketik adalah Email (mengandung @) atau NIK
+  if(inputVal.includes('@')){
+    const emailCari = inputVal.toLowerCase();
+    db.ref('guru_non_asn').once('value')
+      .then(snapshot => {
+        let ditemukanNik = null;
+        let ditemukanData = null;
+
+        snapshot.forEach(child => {
+          const data = child.val();
+          if(data && data.email && data.email.trim().toLowerCase() === emailCari){
+            ditemukanNik = child.key;
+            ditemukanData = data;
+          }
+        });
+
+        if(!ditemukanNik){
+          throw new Error('Email tidak terdaftar');
+        }
+        prosesBerhasil(ditemukanNik, ditemukanData);
+      })
+      .catch(tanganiError);
+  } else {
+    // Login langsung menggunakan NIK (key Firebase)
+    db.ref(`guru_non_asn/${inputVal}`).once('value')
+      .then(snapshot => {
+        if(!snapshot.exists()){
+          throw new Error('NIK tidak terdaftar');
+        }
+        prosesBerhasil(inputVal, snapshot.val());
+      })
+      .catch(tanganiError);
+  }
 }
 
 function updateDateTime(){
@@ -3671,7 +3889,228 @@ document.addEventListener('DOMContentLoaded', function(){
 
 });
 
+// ===== FUNGSI PANEL ADMIN =====
+function bukaTabAdmin(tab) {
+  document.getElementById('tabBtnGuru').classList.toggle('active', tab === 'guru');
+  document.getElementById('tabBtnRekap').classList.toggle('active', tab === 'rekap');
+  document.getElementById('adminTabGuru').classList.toggle('hidden', tab !== 'guru');
+  document.getElementById('adminTabRekap').classList.toggle('hidden', tab !== 'rekap');
+  if (tab === 'guru') muatDaftarGuruAdmin();
+}
 
+function logoutAdmin() {
+  localStorage.removeItem('isAdmin');
+  document.getElementById('adminPage').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('nisn').value = '';
+  document.getElementById('loginPassword').value = '';
+  const btn = document.getElementById('btnMasuk');
+  const text = document.getElementById('btnText');
+  btn.disabled = false;
+  btn.classList.remove('loading-state');
+  text.innerText = 'Masuk';
+}
+
+function muatDaftarGuruAdmin() {
+  const el = document.getElementById('listGuruAdmin');
+  el.innerHTML = '<i>Memuat data guru...</i>';
+
+  db.ref('guru_non_asn').once('value')
+    .then(snap => {
+      if (!snap.exists()) {
+        el.innerHTML = '<i>Belum ada data guru.</i>';
+        return;
+      }
+      let html = '<div class="admin-table-wrap"><table class="rekap-table"><thead><tr><th>No</th><th>Nama</th><th>NIK</th><th>Email</th><th>Aksi</th></tr></thead><tbody>';
+      let no = 1;
+      snap.forEach(child => {
+        const d = child.val() || {};
+        html += `
+          <tr>
+            <td>${no++}</td>
+            <td class="col-nama">${d.nama || '-'}</td>
+            <td>${child.key}</td>
+            <td>${d.email || '-'}</td>
+            <td><button onclick="hapusGuruAdmin('${child.key}', '${(d.nama || '').replace(/'/g, "\\'")}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#ef4444;">Hapus</button></td>
+          </tr>
+        `;
+      });
+      html += '</tbody></table></div>';
+      el.innerHTML = html;
+    })
+    .catch(err => {
+      el.innerHTML = '<i>Gagal memuat: ' + err.message + '</i>';
+    });
+}
+
+function tambahGuruAdmin() {
+  const nama = document.getElementById('admNamaGuru').value.trim();
+  const nik = document.getElementById('admNikGuru').value.trim();
+  const email = document.getElementById('admEmailGuru').value.trim().toLowerCase();
+
+  if (!nama || !nik || !email) {
+    alert('Nama, NIK, dan Email wajib diisi semua!');
+    return;
+  }
+
+  db.ref(`guru_non_asn/${nik}`).set({
+    nama: nama,
+    email: email,
+    password: '123456'
+  })
+  .then(() => {
+    alert('✅ Data guru berhasil ditambahkan!');
+    document.getElementById('admNamaGuru').value = '';
+    document.getElementById('admNikGuru').value = '';
+    document.getElementById('admEmailGuru').value = '';
+    muatDaftarGuruAdmin();
+  })
+  .catch(err => alert('❌ Gagal menyimpan: ' + err.message));
+}
+
+function hapusGuruAdmin(nik, nama) {
+  if (!confirm(`Hapus data guru "${nama}" (${nik})?`)) return;
+  db.ref(`guru_non_asn/${nik}`).remove()
+    .then(() => muatDaftarGuruAdmin())
+    .catch(err => alert('Gagal menghapus: ' + err.message));
+}
+
+function tampilkanRekapAdmin(mode) {
+  const bulanVal = document.getElementById('admBulanRekap').value;
+  if (!bulanVal) {
+    alert('Pilih bulan terlebih dahulu!');
+    return;
+  }
+
+  const area = document.getElementById('areaTabelRekap');
+  area.innerHTML = '<i>Menyusun tabel rekap...</i>';
+
+  const [tahun, bulan] = bulanVal.split('-').map(Number);
+  const jumlahHari = new Date(tahun, bulan, 0).getDate();
+  const namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][bulan - 1];
+
+  const judulMap = {
+    masuk: 'REKAP PRESENSI MASUK',
+    pulang: 'REKAP PRESENSI PULANG'
+  };
+  document.getElementById('judulCetakAdmin').innerText = `${judulMap[mode]} - SMP NEGERI 12 PEKALONGAN`;
+  document.getElementById('subJudulCetakAdmin').innerText = `Bulan: ${namaBulan} ${tahun}`;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  Promise.all([
+    db.ref('guru_non_asn').once('value'),
+    db.ref('presensi').once('value'),
+    db.ref('moderasi').once('value')
+  ])
+  .then(([snapGuru, snapPres, snapMod]) => {
+    const allPres = snapPres.exists() ? snapPres.val() : {};
+    const allMod = snapMod.exists() ? snapMod.val() : {};
+
+    let html = `<table class="rekap-table"><thead>
+      <tr>
+        <th rowspan="2" class="col-no">No</th>
+        <th rowspan="2" class="col-nama">Nama</th>
+        <th colspan="${jumlahHari}">${namaBulan} ${tahun}</th>
+      </tr>
+      <tr>`;
+    for (let d = 1; d <= jumlahHari; d++) {
+      html += `<th class="col-tgl">${d}</th>`;
+    }
+    html += `</tr></thead><tbody>`;
+
+    let no = 1;
+    snapGuru.forEach(child => {
+      const nik = child.key;
+      const guru = child.val() || {};
+      const presBulan = (allPres[nik] && allPres[nik][bulanVal]) ? allPres[nik][bulanVal] : {};
+      const modBulan = (allMod[nik] && allMod[nik][bulanVal]) ? allMod[nik][bulanVal] : {};
+
+      // Petakan moderasi per tanggal
+      const mapMod = {};
+      Object.values(modBulan).forEach(mod => {
+        if (!mod.tglAwal || !mod.tglAkhir) return;
+        const kode = mod.kodeModerasi || 'MD';
+        const jenis = (mod.jenisPresensi || 'Semua').toLowerCase();
+        let curr = new Date(mod.tglAwal + 'T00:00:00');
+        const end = new Date(mod.tglAkhir + 'T00:00:00');
+        while (curr <= end) {
+          const y = curr.getFullYear();
+          const m = String(curr.getMonth() + 1).padStart(2, '0');
+          const dt = String(curr.getDate()).padStart(2, '0');
+          const tKey = `${y}-${m}-${dt}`;
+          if (!mapMod[tKey]) mapMod[tKey] = { masuk: null, pulang: null };
+          if (jenis === 'semua' || jenis === 'semuanya') {
+            mapMod[tKey].masuk = kode;
+            mapMod[tKey].pulang = kode;
+          } else if (jenis === 'masuk') {
+            mapMod[tKey].masuk = kode;
+          } else if (jenis === 'pulang') {
+            mapMod[tKey].pulang = kode;
+          }
+          curr.setDate(curr.getDate() + 1);
+        }
+      });
+
+      html += `<tr><td>${no++}</td><td class="col-nama">${guru.nama || '-'}</td>`;
+
+      for (let d = 1; d <= jumlahHari; d++) {
+        const tglObj = new Date(tahun, bulan - 1, d);
+        tglObj.setHours(0, 0, 0, 0);
+        const tKey = `${tahun}-${String(bulan).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const itemPres = presBulan[tKey];
+        const modHari = mapMod[tKey];
+        const isMinggu = tglObj.getDay() === 0;
+        const isFuture = tglObj > today;
+
+        let valM = '-', valP = '-', clsM = '', clsP = '';
+
+        if (isMinggu) {
+          valM = 'HL'; valP = 'HL'; clsM = 'td-hl'; clsP = 'td-hl';
+        } else if (modHari) {
+          const jamM = itemPres ? (itemPres.jamMasuk || '') : '';
+          const jamP = itemPres ? (itemPres.jamPulang || '') : '';
+          valM = modHari.masuk ? modHari.masuk : (jamM ? jamM.substring(0, 5) : (isFuture ? '-' : 'M0'));
+          clsM = modHari.masuk ? 'td-mod' : (jamM ? '' : (isFuture ? '' : 'td-tk'));
+          valP = modHari.pulang ? modHari.pulang : (jamP ? jamP.substring(0, 5) : (isFuture ? '-' : 'P0'));
+          clsP = modHari.pulang ? 'td-mod' : (jamP ? '' : (isFuture ? '' : 'td-tk'));
+        } else if (isFuture) {
+          valM = '-'; valP = '-';
+        } else {
+          const jamM = itemPres ? (itemPres.jamMasuk || '') : '';
+          const jamP = itemPres ? (itemPres.jamPulang || '') : '';
+          if (!jamM && !jamP) {
+            valM = 'TK'; valP = 'TK'; clsM = 'td-tk'; clsP = 'td-tk';
+          } else if (!jamM && jamP) {
+            valM = 'M0'; valP = jamP.substring(0, 5); clsM = 'td-tk';
+          } else if (jamM && !jamP) {
+            valM = jamM.substring(0, 5); valP = 'P0'; clsP = 'td-tk';
+          } else {
+            valM = jamM.substring(0, 5); valP = jamP.substring(0, 5);
+          }
+        }
+
+        if (mode === 'masuk') {
+          html += `<td class="${clsM}">${valM}</td>`;
+        } else if (mode === 'pulang') {
+          html += `<td class="${clsP}">${valP}</td>`;
+        } else {
+          const gab = isMinggu ? 'HL' : (valM === 'TK' && valP === 'TK' ? 'TK' : `${valM}/${valP}`);
+          const clsGab = isMinggu ? 'td-hl' : (valM === 'TK' && valP === 'TK' ? 'td-tk' : '');
+          html += `<td class="${clsGab}">${gab}</td>`;
+        }
+      }
+      html += `</tr>`;
+    });
+
+    html += `</tbody></table>`;
+    area.innerHTML = html;
+  })
+  .catch(err => {
+    area.innerHTML = '<i>Gagal menyusun rekap: ' + err.message + '</i>';
+  });
+}
 </script>
 <script>
 (function initPWA() {
