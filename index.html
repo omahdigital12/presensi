@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -21,7 +22,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <style>
-   body{margin:0;font-family:Arial;background:#f5f5f5}
+    body{
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background:#f5f5f5;
+    }
     
     .hidden { display: none !important; }
     
@@ -38,43 +43,62 @@
       position:fixed;
       top:0; left:0; right:0;
       background:#fff;
-      padding-top:5px;
-      padding-bottom:5px;
-      padding-left:10px;
-      padding-right:10px;
-
-      display:flex;              /* 🔥 WAJIB */
-      flex-direction:row;        /* 🔥 ICON KIRI */
-      align-items:center;        /* 🔥 TENGAH VERTIKAL */
-      gap:12px;
-
-      box-shadow:0 2px 5px rgba(0,0,0,.1);
+      padding:10px 16px;
+      display:flex;
+      flex-direction:row;
+      align-items:center;
+      gap:14px;
+      box-shadow:0 1px 4px rgba(0,0,0,0.06);
       z-index:10;
+    }
+
+    /* LINGKARAN FOTO PROFIL DENGAN GARIS TEPI */
+    #headerAvatar{
+      width:48px !important;
+      height:48px !important;
+      border-radius:50%;
+      border:2.5px solid #90caf9;
+      background:#e3f2fd;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      box-sizing:border-box;
     }
 
     /* ICON */
     .user-icon{
-      font-size:40px;
-      color:#1976d2;
-      flex-shrink:0;             /* 🔥 AGAR TIDAK TURUN */
+      font-size:30px;
+      color:#0d6efd;
+      flex-shrink:0;
     }
 
     /* TEXT */
     .user-text{
       display:flex;
-      flex-direction:column;     /* 🔥 NAMA ATAS, NISN BAWAH */
+      flex-direction:column;
+      justify-content:center;
+      line-height:1.25;
     }
 
     /* NAMA */
     .nama{
-      font-size:16px;
-      font-weight:bold;
+      font-family:'Poppins', sans-serif;
+      font-size:17px;
+      font-weight:600;
+      color:#111827;
+      text-transform:uppercase;
+      letter-spacing:0.2px;
     }
 
-    /* NISN */
+    /* NIK */
     .nisn{
-      font-size:16px;
-      color:#555;
+      font-family:'Poppins', sans-serif;
+      font-size:14px;
+      font-weight:400;
+      color:#374151;
+      margin-top:2px;
     }
 
     /* KARTU BIRU BERANDA */
@@ -143,25 +167,28 @@
     /* LOKASI HP SAAT INI */
     .lokasi-row{
       display:flex;
-      align-items:flex-start;
-      gap:8px;
+      align-items:center;
+      gap:10px;
       margin-bottom:14px;
       padding:0 2px;
     }
 
     .lokasi-row .material-icons{
-      font-size:24px;
-      color:#0d6efd;
-      margin-top:2px;
+      font-size:28px;
+      color:#0b63ce;
+      margin-top:0;
       flex-shrink:0;
     }
 
     #alamatSekarang{
-      font-size:13px;
-      color:#666;
+      font-family:'Poppins', sans-serif;
+      font-size:14px;
+      font-weight:400;
+      color:#6b7280;
       line-height:1.4;
       display:-webkit-box;
       -webkit-line-clamp:2;
+      line-clamp:2;
       -webkit-box-orient:vertical;
       overflow:hidden;
     }
@@ -267,17 +294,19 @@
 
     /* CONTENT */
     .content {
-      padding:60px 15px 60px;
-      overflow-y:auto;   /* wajib */
-      -webkit-overflow-scrolling: touch; /* smooth scroll iOS */
+      padding:82px 15px 95px;
+      overflow-y:auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .riwayat-title{
-      font-size:18px;
-      font-weight:bold;
-      letter-spacing:1px;
-      margin-top:12px;
-      margin-bottom:5px;
+      font-family:'Poppins', sans-serif;
+      font-size:16px;
+      font-weight:600;
+      letter-spacing:0.3px;
+      color:#111827;
+      margin-top:16px;
+      margin-bottom:10px;
     }
 
     /* CARD PRESENSI */
@@ -376,13 +405,6 @@
     .nav > div.nav-center.active .nav-center-btn{
       background:#0b5ed7;
       transform:scale(0.95);
-    }
-
-    /* Beri jarak bawah ekstra pada konten agar tidak tertutup navbar */
-    .content {
-      padding:60px 15px 95px;
-      overflow-y:auto;
-      -webkit-overflow-scrolling: touch;
     }
 
     .filter-moderasi{
@@ -1596,7 +1618,7 @@
 <!-- APP -->
 <div class="app hidden" id="app">
   <div class="header">
-    <div id="headerAvatar" style="width:40px; height:40px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+    <div id="headerAvatar">
       <span class="material-icons user-icon">person</span>
     </div>
 
@@ -2155,8 +2177,11 @@
     </button>
   </div>
 
-  <div class="admin-tabs no-print">
+  <div class="admin-tabs no-print" style="flex-wrap:wrap;">
     <button id="tabBtnGuru" class="admin-tab-btn active" onclick="bukaTabAdmin('guru')">Data Guru</button>
+    <button id="tabBtnModerasi" class="admin-tab-btn" onclick="bukaTabAdmin('moderasi')">Moderasi</button>
+    <button id="tabBtnLibur" class="admin-tab-btn" onclick="bukaTabAdmin('libur')">Hari Libur</button>
+    <button id="tabBtnJam" class="admin-tab-btn" onclick="bukaTabAdmin('jam')">Jam Khusus</button>
     <button id="tabBtnRekap" class="admin-tab-btn" onclick="bukaTabAdmin('rekap')">Rekap & Cetak</button>
   </div>
 
@@ -2178,6 +2203,87 @@
     <div class="admin-card">
       <h4>Daftar Guru Terdaftar</h4>
       <div id="listGuruAdmin"><i>Memuat data guru...</i></div>
+    </div>
+  </div>
+
+  <!-- TAB: PERSETUJUAN MODERASI -->
+  <div id="adminTabModerasi" class="hidden no-print">
+    <div class="admin-card">
+      <h4>Persetujuan Ajuan Moderasi</h4>
+      <label style="font-size:13px; color:#374151; display:block; margin-bottom:4px;">Pilih Bulan:</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="month" id="admBulanMod" class="admin-input" style="margin:0 !important; flex:1;">
+        <button onclick="muatModerasiAdmin()" style="width:auto; margin:0; padding:10px 16px; background:#0b63ce; border-radius:8px;">Tampilkan</button>
+      </div>
+      <div id="listModerasiAdmin" style="margin-top:12px;"><i>Pilih bulan dan klik Tampilkan.</i></div>
+    </div>
+  </div>
+
+  <!-- TAB: DAFTAR TANGGAL LIBUR -->
+  <div id="adminTabLibur" class="hidden no-print">
+    <div class="admin-card">
+      <h4>Tambah Tanggal Libur</h4>
+      <div class="bm-group" style="margin-bottom:10px;">
+        <label class="bm-label">Dari - Sampai Tanggal<span>*</span></label>
+        <div class="bm-select-box" onclick="bukaPickerLibur()">
+          <span id="txtRentangLibur" class="placeholder">Pilih rentang tanggal libur</span>
+          <span class="material-icons">date_range</span>
+        </div>
+        <input type="text" id="inputRentangLibur" style="width:1px;height:1px;opacity:0;position:absolute;pointer-events:none;">
+      </div>
+      <input type="text" id="admKetLibur" class="admin-input" placeholder="Keterangan (misal: Hari Raya / Libur Sekolah)">
+      <button onclick="tambahLiburAdmin()" style="margin-top:4px; background:#0b63ce; height:42px; font-weight:bold; border-radius:10px;">
+        Simpan Hari Libur
+      </button>
+    </div>
+    <div class="admin-card">
+      <h4>Daftar Hari Libur Tersimpan</h4>
+      <div id="listLiburAdmin"><i>Memuat data...</i></div>
+    </div>
+  </div>
+
+  <!-- TAB: JAM KERJA KHUSUS -->
+  <div id="adminTabJam" class="hidden no-print">
+    <div class="admin-card">
+      <h4>Tambah Jam Kerja Khusus</h4>
+      <input type="text" id="admNamaJam" class="admin-input" placeholder="Nama Periode (misal: Ramadhan 2027)">
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Dari Tanggal:</label>
+          <input type="date" id="admJamAwal" class="admin-input">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Sampai Tanggal:</label>
+          <input type="date" id="admJamAkhir" class="admin-input">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Jam Masuk (Mulai):</label>
+          <input type="time" id="admMasukMulai" class="admin-input" value="07:00">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Batas Akhir Masuk:</label>
+          <input type="time" id="admMasukBatas" class="admin-input" value="09:00">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Jam Pulang (Mulai):</label>
+          <input type="time" id="admPulangMulai" class="admin-input" value="13:00">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px; color:#555;">Batas Akhir Pulang:</label>
+          <input type="time" id="admPulangBatas" class="admin-input" value="15:00">
+        </div>
+      </div>
+      <button onclick="tambahJamKhususAdmin()" style="margin-top:4px; background:#0b63ce; height:42px; font-weight:bold; border-radius:10px;">
+        Simpan Jam Khusus
+      </button>
+    </div>
+    <div class="admin-card">
+      <h4>Daftar Jam Kerja Khusus</h4>
+      <div id="listJamKhususAdmin"><i>Memuat data...</i></div>
     </div>
   </div>
 
@@ -3370,6 +3476,7 @@ function loadScanPresensi(){
   document.getElementById('scanPresensi').classList.remove('hidden');
 
   mulaiKamera();
+  muatJamKhususUntukGuru();
   cekStatusPresensiHariIni();
 }
 
@@ -3406,6 +3513,21 @@ function matikanKamera(){
   }
 }
 
+let cacheJamKhusus = [];
+function muatJamKhususUntukGuru() {
+  db.ref('pengaturan/jam_khusus').once('value').then(snap => {
+    cacheJamKhusus = [];
+    if (snap.exists()) {
+      snap.forEach(c => cacheJamKhusus.push(c.val()));
+    }
+  });
+}
+
+function keMenit(jamStr) {
+  const [j, m] = jamStr.split(':').map(Number);
+  return j * 60 + m;
+}
+
 function getJadwalPresensi(now) {
   const day = now.getDay(); // 0=Minggu, 1=Senin, ..., 5=Jumat, 6=Sabtu
   const menit = now.getHours() * 60 + now.getMinutes();
@@ -3413,6 +3535,25 @@ function getJadwalPresensi(now) {
   // Minggu libur
   if (day === 0) {
     return { tipe: null, pesan: 'Hari Minggu adalah hari libur.' };
+  }
+
+  const yNow = now.getFullYear();
+  const mNow = String(now.getMonth() + 1).padStart(2, '0');
+  const dNow = String(now.getDate()).padStart(2, '0');
+  const tglHariIni = `${yNow}-${mNow}-${dNow}`;
+
+  const khusus = cacheJamKhusus.find(k => tglHariIni >= k.tglAwal && tglHariIni <= k.tglAkhir);
+  if (khusus) {
+    if (menit >= keMenit(khusus.masukMulai) && menit <= keMenit(khusus.masukBatas)) {
+      return { tipe: 'masuk', pesan: `Absen Masuk (${khusus.nama})` };
+    }
+    if (menit >= keMenit(khusus.pulangMulai) && menit <= keMenit(khusus.pulangBatas)) {
+      return { tipe: 'pulang', pesan: `Absen Pulang (${khusus.nama})` };
+    }
+    return {
+      tipe: null,
+      pesan: `Di luar jam presensi (${khusus.nama}).\nMasuk: ${khusus.masukMulai} - ${khusus.masukBatas}\nPulang: ${khusus.pulangMulai} - ${khusus.pulangBatas}`
+    };
   }
 
   // Rentang Absen Masuk: 06:00 (360) - 09:00 (540)
@@ -3891,11 +4032,288 @@ document.addEventListener('DOMContentLoaded', function(){
 
 // ===== FUNGSI PANEL ADMIN =====
 function bukaTabAdmin(tab) {
-  document.getElementById('tabBtnGuru').classList.toggle('active', tab === 'guru');
-  document.getElementById('tabBtnRekap').classList.toggle('active', tab === 'rekap');
-  document.getElementById('adminTabGuru').classList.toggle('hidden', tab !== 'guru');
-  document.getElementById('adminTabRekap').classList.toggle('hidden', tab !== 'rekap');
+  const mapBtn = {
+    guru: 'tabBtnGuru',
+    moderasi: 'tabBtnModerasi',
+    libur: 'tabBtnLibur',
+    jam: 'tabBtnJam',
+    rekap: 'tabBtnRekap'
+  };
+  const mapTab = {
+    guru: 'adminTabGuru',
+    moderasi: 'adminTabModerasi',
+    libur: 'adminTabLibur',
+    jam: 'adminTabJam',
+    rekap: 'adminTabRekap'
+  };
+
+  Object.keys(mapBtn).forEach(k => {
+    document.getElementById(mapBtn[k]).classList.toggle('active', k === tab);
+    document.getElementById(mapTab[k]).classList.toggle('hidden', k !== tab);
+  });
+
   if (tab === 'guru') muatDaftarGuruAdmin();
+  if (tab === 'moderasi') {
+    const inp = document.getElementById('admBulanMod');
+    if (!inp.value) {
+      const now = new Date();
+      inp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+    muatModerasiAdmin();
+  }
+  if (tab === 'libur') muatLiburAdmin();
+  if (tab === 'jam') muatJamKhususAdmin();
+}
+
+// ===== 1. PERSETUJUAN MODERASI (SETUJUI / TOLAK / BATALKAN) =====
+function muatModerasiAdmin() {
+  const bulanVal = document.getElementById('admBulanMod').value;
+  const el = document.getElementById('listModerasiAdmin');
+  if (!bulanVal) { el.innerHTML = '<i>Pilih bulan terlebih dahulu.</i>'; return; }
+  el.innerHTML = '<i>Memuat ajuan moderasi...</i>';
+
+  db.ref('moderasi').once('value').then(snap => {
+    const items = [];
+    if (snap.exists()) {
+      snap.forEach(nikSnap => {
+        const nik = nikSnap.key;
+        const bulanData = nikSnap.child(bulanVal).val();
+        if (bulanData) {
+          Object.keys(bulanData).forEach(id => {
+            items.push({ nik, id, bulanKey: bulanVal, ...bulanData[id] });
+          });
+        }
+      });
+    }
+
+    if (items.length === 0) {
+      el.innerHTML = '<i>Tidak ada ajuan moderasi pada bulan ini.</i>';
+      return;
+    }
+
+    let html = '';
+    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    items.forEach(item => {
+      const status = item.status || 'Menunggu';
+      const badgeColor = status === 'Disetujui' ? '#16a34a' : (status === 'Ditolak' ? '#dc2626' : '#d97706');
+
+      html += `
+        <div style="border:1px solid #e5e7eb; border-radius:10px; padding:12px; margin-bottom:10px; background:#f9fafb;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:14px;">${item.nama || item.nik}</strong>
+            <span style="background:${badgeColor}; color:#fff; font-size:11px; font-weight:bold; padding:3px 10px; border-radius:12px;">${status}</span>
+          </div>
+          <div style="font-size:12px; color:#374151; line-height:1.5;">
+            <div><b>Kode:</b> ${item.kodeModerasi || '-'} (${item.jenisPresensi || 'Semua'})</div>
+            <div><b>Tanggal:</b> ${item.tanggal || '-'}</div>
+            <div><b>Keterangan:</b> ${item.keterangan || '-'}</div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+            ${status !== 'Disetujui' ? `<button onclick="ubahStatusModerasi('${item.nik}','${item.bulanKey}','${item.id}','Disetujui')" style="flex:1; margin:0; padding:7px; font-size:12px; background:#16a34a; border-radius:6px;">Setujui</button>` : ''}
+            ${status !== 'Ditolak' ? `<button onclick="ubahStatusModerasi('${item.nik}','${item.bulanKey}','${item.id}','Ditolak')" style="flex:1; margin:0; padding:7px; font-size:12px; background:#dc2626; border-radius:6px;">Tolak</button>` : ''}
+            ${status !== 'Menunggu' ? `<button onclick="ubahStatusModerasi('${item.nik}','${item.bulanKey}','${item.id}','Menunggu')" style="flex:1; margin:0; padding:7px; font-size:12px; background:#6b7280; border-radius:6px;">Batalkan</button>` : ''}
+          </div>
+        </div>
+      `;
+    });
+    el.innerHTML = html;
+  }).catch(err => {
+    el.innerHTML = '<i>Gagal memuat: ' + err.message + '</i>';
+  });
+}
+
+function ubahStatusModerasi(nik, bulanKey, id, statusBaru) {
+  const konf = statusBaru === 'Menunggu'
+    ? 'Batalkan keputusan dan kembalikan status ke Menunggu?'
+    : `Ubah status ajuan menjadi "${statusBaru}"?`;
+  if (!confirm(konf)) return;
+
+  db.ref(`moderasi/${nik}/${bulanKey}/${id}/status`).set(statusBaru)
+    .then(() => {
+      muatModerasiAdmin();
+    })
+    .catch(err => alert('Gagal memperbarui status: ' + err.message));
+}
+
+// ===== 2. DAFTAR TANGGAL LIBUR =====
+let fpLibur = null;
+let formLibur = { tglAwal: '', tglAkhir: '' };
+
+function formatTglID(tglYMD) {
+  if (!tglYMD) return '-';
+  const [y, m, d] = tglYMD.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function bukaPickerLibur() {
+  if (!fpLibur) {
+    fpLibur = flatpickr('#inputRentangLibur', {
+      mode: 'range',
+      dateFormat: 'Y-m-d',
+      disableMobile: true,
+      clickOpens: false,
+      onChange: function(selectedDates) {
+        if (selectedDates.length === 2) {
+          const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          formLibur.tglAwal = fmt(selectedDates[0]);
+          formLibur.tglAkhir = fmt(selectedDates[1]);
+          const el = document.getElementById('txtRentangLibur');
+          el.innerText = formLibur.tglAwal === formLibur.tglAkhir
+            ? formatTglID(formLibur.tglAwal)
+            : `${formatTglID(formLibur.tglAwal)} s.d. ${formatTglID(formLibur.tglAkhir)}`;
+          el.classList.remove('placeholder');
+        } else if (selectedDates.length === 1) {
+          const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          formLibur.tglAwal = fmt(selectedDates[0]);
+          formLibur.tglAkhir = fmt(selectedDates[0]);
+        }
+      }
+    });
+  }
+  fpLibur.open();
+}
+
+function tambahLiburAdmin() {
+  const ket = document.getElementById('admKetLibur').value.trim();
+  if (!formLibur.tglAwal || !ket) {
+    alert('Rentang tanggal dan keterangan wajib diisi!');
+    return;
+  }
+
+  const updates = {};
+  let curr = new Date(formLibur.tglAwal + 'T00:00:00');
+  const end = new Date((formLibur.tglAkhir || formLibur.tglAwal) + 'T00:00:00');
+
+  while (curr <= end) {
+    const y = curr.getFullYear();
+    const m = String(curr.getMonth() + 1).padStart(2, '0');
+    const d = String(curr.getDate()).padStart(2, '0');
+    updates[`pengaturan/hari_libur/${y}-${m}-${d}`] = { keterangan: ket };
+    curr.setDate(curr.getDate() + 1);
+  }
+
+  db.ref().update(updates)
+    .then(() => {
+      alert('✅ Tanggal libur berhasil disimpan!');
+      formLibur = { tglAwal: '', tglAkhir: '' };
+      if (fpLibur) fpLibur.clear();
+      const el = document.getElementById('txtRentangLibur');
+      el.innerText = 'Pilih rentang tanggal libur';
+      el.classList.add('placeholder');
+      document.getElementById('admKetLibur').value = '';
+      muatLiburAdmin();
+    })
+    .catch(err => alert('❌ Gagal menyimpan: ' + err.message));
+}
+
+function muatLiburAdmin() {
+  const el = document.getElementById('listLiburAdmin');
+  el.innerHTML = '<i>Memuat...</i>';
+  db.ref('pengaturan/hari_libur').once('value').then(snap => {
+    if (!snap.exists()) {
+      el.innerHTML = '<i>Belum ada daftar hari libur.</i>';
+      return;
+    }
+    let html = '<div class="admin-table-wrap"><table class="rekap-table"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody>';
+    snap.forEach(child => {
+      const ket = (child.val().keterangan || '-').replace(/'/g, "\\'");
+      const tglTampil = formatTglID(child.key);
+      html += `
+        <tr>
+          <td>${tglTampil}</td>
+          <td class="col-nama">${child.val().keterangan || '-'}</td>
+          <td>
+            <div style="display:flex; gap:4px; justify-content:center;">
+              <button onclick="editLiburAdmin('${child.key}', '${ket}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#0b63ce;">Edit</button>
+              <button onclick="hapusLiburAdmin('${child.key}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#ef4444;">Hapus</button>
+            </div>
+          </td>
+        </tr>`;
+    });
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+  });
+}
+
+function editLiburAdmin(tgl, ketLama) {
+  const ketBaru = prompt(`Edit keterangan hari libur untuk tanggal ${formatTglID(tgl)}:`, ketLama);
+  if (ketBaru === null) return;
+  if (!ketBaru.trim()) {
+    alert('Keterangan tidak boleh kosong!');
+    return;
+  }
+
+  db.ref(`pengaturan/hari_libur/${tgl}/keterangan`).set(ketBaru.trim())
+    .then(() => {
+      alert('✅ Keterangan hari libur berhasil diperbarui!');
+      muatLiburAdmin();
+    })
+    .catch(err => alert('❌ Gagal memperbarui: ' + err.message));
+}
+
+function hapusLiburAdmin(tgl) {
+  if (!confirm(`Hapus tanggal libur ${tgl}?`)) return;
+  db.ref(`pengaturan/hari_libur/${tgl}`).remove().then(() => muatLiburAdmin());
+}
+
+// ===== 3. JAM KERJA KHUSUS =====
+function tambahJamKhususAdmin() {
+  const nama = document.getElementById('admNamaJam').value.trim();
+  const tglAwal = document.getElementById('admJamAwal').value;
+  const tglAkhir = document.getElementById('admJamAkhir').value;
+  const masukMulai = document.getElementById('admMasukMulai').value;
+  const masukBatas = document.getElementById('admMasukBatas').value;
+  const pulangMulai = document.getElementById('admPulangMulai').value;
+  const pulangBatas = document.getElementById('admPulangBatas').value;
+
+  if (!nama || !tglAwal || !tglAkhir || !masukMulai || !masukBatas || !pulangMulai || !pulangBatas) {
+    alert('Semua kolom jam kerja khusus wajib diisi!');
+    return;
+  }
+  if (tglAkhir < tglAwal) {
+    alert('Tanggal akhir tidak boleh lebih kecil dari tanggal awal!');
+    return;
+  }
+
+  db.ref('pengaturan/jam_khusus').push({
+    nama, tglAwal, tglAkhir, masukMulai, masukBatas, pulangMulai, pulangBatas
+  }).then(() => {
+    document.getElementById('admNamaJam').value = '';
+    document.getElementById('admJamAwal').value = '';
+    document.getElementById('admJamAkhir').value = '';
+    muatJamKhususAdmin();
+  }).catch(err => alert('Gagal menyimpan: ' + err.message));
+}
+
+function muatJamKhususAdmin() {
+  const el = document.getElementById('listJamKhususAdmin');
+  el.innerHTML = '<i>Memuat...</i>';
+  db.ref('pengaturan/jam_khusus').once('value').then(snap => {
+    if (!snap.exists()) {
+      el.innerHTML = '<i>Belum ada jadwal jam kerja khusus.</i>';
+      return;
+    }
+    let html = '';
+    snap.forEach(child => {
+      const d = child.val();
+      html += `
+        <div style="border:1px solid #e5e7eb; border-radius:10px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="font-size:12px; line-height:1.5;">
+            <strong style="font-size:14px;">${d.nama}</strong><br>
+            ${d.tglAwal} s.d. ${d.tglAkhir}<br>
+            Masuk: <b>${d.masukMulai} - ${d.masukBatas}</b> | Pulang: <b>${d.pulangMulai} - ${d.pulangBatas}</b>
+          </div>
+          <button onclick="hapusJamKhususAdmin('${child.key}')" style="width:auto; margin:0; padding:6px 10px; font-size:11px; background:#ef4444; border-radius:6px;">Hapus</button>
+        </div>
+      `;
+    });
+    el.innerHTML = html;
+  });
+}
+
+function hapusJamKhususAdmin(id) {
+  if (!confirm('Hapus aturan jam kerja khusus ini?')) return;
+  db.ref(`pengaturan/jam_khusus/${id}`).remove().then(() => muatJamKhususAdmin());
 }
 
 function logoutAdmin() {
@@ -3925,13 +4343,20 @@ function muatDaftarGuruAdmin() {
       let no = 1;
       snap.forEach(child => {
         const d = child.val() || {};
+        const namaAman = (d.nama || '').replace(/'/g, "\\'");
+        const emailAman = (d.email || '').replace(/'/g, "\\'");
         html += `
           <tr>
             <td>${no++}</td>
             <td class="col-nama">${d.nama || '-'}</td>
             <td>${child.key}</td>
             <td>${d.email || '-'}</td>
-            <td><button onclick="hapusGuruAdmin('${child.key}', '${(d.nama || '').replace(/'/g, "\\'")}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#ef4444;">Hapus</button></td>
+            <td>
+              <div style="display:flex; gap:4px; justify-content:center;">
+                <button onclick="editGuruAdmin('${child.key}', '${namaAman}', '${emailAman}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#0b63ce;">Edit</button>
+                <button onclick="hapusGuruAdmin('${child.key}', '${namaAman}')" style="width:auto; margin:0; padding:4px 8px; font-size:11px; background:#ef4444;">Hapus</button>
+              </div>
+            </td>
           </tr>
         `;
       });
@@ -3941,6 +4366,32 @@ function muatDaftarGuruAdmin() {
     .catch(err => {
       el.innerHTML = '<i>Gagal memuat: ' + err.message + '</i>';
     });
+}
+
+function editGuruAdmin(nik, namaLama, emailLama) {
+  const namaBaru = prompt(`Edit Nama Guru (NIK: ${nik}):`, namaLama);
+  if (namaBaru === null) return;
+  if (!namaBaru.trim()) {
+    alert('Nama guru tidak boleh kosong!');
+    return;
+  }
+
+  const emailBaru = prompt(`Edit Email Guru (NIK: ${nik}):`, emailLama);
+  if (emailBaru === null) return;
+  if (!emailBaru.trim()) {
+    alert('Email guru tidak boleh kosong!');
+    return;
+  }
+
+  db.ref(`guru_non_asn/${nik}`).update({
+    nama: namaBaru.trim(),
+    email: emailBaru.trim().toLowerCase()
+  })
+  .then(() => {
+    alert('✅ Data guru berhasil diperbarui!');
+    muatDaftarGuruAdmin();
+  })
+  .catch(err => alert('❌ Gagal memperbarui: ' + err.message));
 }
 
 function tambahGuruAdmin() {
@@ -4002,11 +4453,13 @@ function tampilkanRekapAdmin(mode) {
   Promise.all([
     db.ref('guru_non_asn').once('value'),
     db.ref('presensi').once('value'),
-    db.ref('moderasi').once('value')
+    db.ref('moderasi').once('value'),
+    db.ref('pengaturan/hari_libur').once('value')
   ])
-  .then(([snapGuru, snapPres, snapMod]) => {
+  .then(([snapGuru, snapPres, snapMod, snapLibur]) => {
     const allPres = snapPres.exists() ? snapPres.val() : {};
     const allMod = snapMod.exists() ? snapMod.val() : {};
+    const allLibur = snapLibur.exists() ? snapLibur.val() : {};
 
     let html = `<table class="rekap-table"><thead>
       <tr>
@@ -4061,12 +4514,12 @@ function tampilkanRekapAdmin(mode) {
         const tKey = `${tahun}-${String(bulan).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const itemPres = presBulan[tKey];
         const modHari = mapMod[tKey];
-        const isMinggu = tglObj.getDay() === 0;
+        const isLibur = (tglObj.getDay() === 0) || Boolean(allLibur[tKey]);
         const isFuture = tglObj > today;
 
         let valM = '-', valP = '-', clsM = '', clsP = '';
 
-        if (isMinggu) {
+        if (isLibur) {
           valM = 'HL'; valP = 'HL'; clsM = 'td-hl'; clsP = 'td-hl';
         } else if (modHari) {
           const jamM = itemPres ? (itemPres.jamMasuk || '') : '';
@@ -4095,10 +4548,6 @@ function tampilkanRekapAdmin(mode) {
           html += `<td class="${clsM}">${valM}</td>`;
         } else if (mode === 'pulang') {
           html += `<td class="${clsP}">${valP}</td>`;
-        } else {
-          const gab = isMinggu ? 'HL' : (valM === 'TK' && valP === 'TK' ? 'TK' : `${valM}/${valP}`);
-          const clsGab = isMinggu ? 'td-hl' : (valM === 'TK' && valP === 'TK' ? 'td-tk' : '');
-          html += `<td class="${clsGab}">${gab}</td>`;
         }
       }
       html += `</tr>`;
